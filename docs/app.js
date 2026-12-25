@@ -1,5 +1,6 @@
 {
 const N = window.Native || null, $ = id => document.getElementById(id), KEY = 'jadwal-talab-v1';
+const IOS = !N && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = p => p+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);
 const X = '<svg><use href="#i-x"/></svg>';
@@ -10,7 +11,7 @@ let cur = today(), last = cur, qi = Math.floor(Math.random()*QUOTES.length), tab
 { let raw = ''; try { raw = (N && N.loadState()) || localStorage.getItem(KEY) || ''; } catch(e){}
   if (raw) try { S = normalize(JSON.parse(raw)); } catch(e){ S = DEF(); } }
 function sync(){ clearTimeout(syncT); syncT = 0; if (N) N.schedule(JSON.stringify(alarms())); }
-function save(){ if (undoS){ undoS = null; $("toast").classList.remove("on"); } const s = JSON.stringify(S); try { localStorage.setItem(KEY,s); } catch(e){} if (N) N.saveState(s); clearTimeout(syncT); syncT = setTimeout(sync,700); }
+function save(){ if (undoS){ undoS = null; $("toast").classList.remove("on"); } const s = JSON.stringify(S); try { localStorage.setItem(KEY,s); } catch(e){ if (!N) setTimeout(() => toast('ما انحفظت التعديلات — مساحة المتصفح ممتلئة أو التصفح خاص.'),0); } if (N) N.saveState(s); clearTimeout(syncT); syncT = setTimeout(sync,700); }
 function purge(){ const t = today(), n = S.exams.length; S.exams = S.exams.filter(e => !e.d || e.d >= t); return S.exams.length !== n; }
 let toastT = 0;
 function toast(msg, undo){ undoS = undo || null; $('tx').textContent = msg; $('undo').hidden = !undo; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), undo ? 7000 : 3000); }
@@ -179,8 +180,13 @@ $('asknb').onclick = () => N.askNotif(); $('ntest').onclick = () => N.notifGrant
 $('if').onsubmit = e => { e.preventDefault(); const x = $('ix').value.trim(); if (!x) return; S.ideas.unshift({x,q:[false,false,false]}); e.target.reset(); save(); renderMore(); };
 $('ideas').onchange = e => { const v = e.target.dataset.iq; if (!v) return; const [i,j] = v.split('-').map(Number); S.ideas[i].q[j] = e.target.checked; save(); renderMore(); };
 $('ideas').onclick = e => { const b = e.target.closest('[data-di]'); if (b) change('انحذفت الفكرة',() => S.ideas.splice(Number(b.dataset.di),1)); };
-$('fx').hidden = $('fi').hidden = !N;
-$('fx').onclick = () => N.exportFile('jadwal-'+today()+'.json',JSON.stringify(S)); $('fi').onclick = () => N.importFile();
+async function webExport(name, text){
+  const f = new File([text],name,{type:'application/json'});
+  if (IOS && navigator.canShare && navigator.canShare({files:[f]})){ try { await navigator.share({files:[f]}); } catch(e){ if (e.name !== 'AbortError') toast('ما قدرت أحفظ الملف. استخدم «نسخ كنص».'); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href),10000);
+}
+$('ff').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) try { window.appImport(await f.text()); } catch(x){ toast('ما قدرت أقرأ الملف.'); } };
+$('fx').onclick = () => (N ? N.exportFile.bind(N) : webExport)('jadwal-'+today()+'.json',JSON.stringify(S)); $('fi').onclick = () => N ? N.importFile() : $('ff').click();
 $('cp').onclick = async () => { const s = JSON.stringify(S); $('io').value = s; try { if (N) N.copy(s); else await navigator.clipboard.writeText(s); toast('انتسخت. الصقها في الملاحظات.'); } catch(e){ $('io').select(); toast('النص في الخانة — انسخه يدوياً.'); } };
 $('imp').onclick = () => window.appImport($('io').value);
 $('rst').onclick = () => change('رجع الافتراضي',() => S = DEF());
@@ -189,5 +195,7 @@ if (purge()) save();
 renderAll(); sync();
 setInterval(() => { if (S.timer || tab === 'stats') renderTimer(); },1000);
 setInterval(() => { const t = today(); if (last !== t) return window.appResume(); renderHeader(); if (cur === t) renderToday(); },30000);
-document.addEventListener('visibilitychange',() => { if (document.hidden){ if (syncT) sync(); } });
+document.addEventListener('visibilitychange',() => { if (document.hidden){ if (syncT) sync(); } else if (!N) window.appResume(); });
+$('ios').hidden = !IOS || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+if (!N && 'serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(() => {}); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }
 }

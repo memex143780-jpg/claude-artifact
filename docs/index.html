@@ -2,8 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>جدول طلب العلم</title>
+<meta name="description" content="جدول يومي لطالب العلم حول أوقات الصلاة، يعمل بدون إنترنت.">
+<meta name="theme-color" content="#15553f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="طلب العلم">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -17,6 +26,7 @@
 
 <main class="wrap">
 <section class="view on" id="v-today">
+  <div class="card" id="ios" hidden><h2>أضفه للشاشة الرئيسية</h2><p>في سفاري اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». افتحه بعدها من الأيقونة.</p><p class="mute">أضفه قبل ما تدخل بياناتك: بيانات الأيقونة منفصلة عن بيانات سفاري.</p></div>
   <div class="card" id="askn" hidden><h2>فعّل التنبيهات</h2><p class="mute">يذكّرك بالصلوات والاختبارات وجلسات المذاكرة، حتى والتطبيق مقفل.</p><button class="pri" id="asknb" type="button">تفعيل</button></div>
   <div class="card">
     <div class="daynav">
@@ -90,6 +100,7 @@
     <form class="inl" id="if"><input id="ix" aria-label="الفكرة أو الطلب" placeholder="الفكرة أو الطلب" required><button class="pri" type="submit">إضافة</button></form><div id="ideas"></div></div>
   <div class="card"><h2>نسخة احتياطية</h2><p class="mute">بياناتك محفوظة في جهازك فقط. خذ نسخة كل فترة، وتقدر تلصق هنا نسخة من الصفحة القديمة.</p>
     <div class="row gap"><button id="fx" type="button">حفظ ملف</button><button id="fi" type="button">فتح ملف</button><button id="cp" type="button">نسخ كنص</button></div>
+    <input type="file" id="ff" accept=".json,application/json,text/plain" aria-label="ملف النسخة الاحتياطية" hidden>
     <textarea id="io" rows="3" aria-label="نص النسخة الاحتياطية" placeholder="الصق النسخة هنا"></textarea>
     <div class="row gap"><button id="imp" type="button">استيراد النص</button><button class="danger" id="rst" type="button">إرجاع الافتراضي</button></div></div>
 </section>

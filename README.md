@@ -2,7 +2,7 @@
 
 تطبيق أندرويد عربي يرتّب يوم الطالب حول أوقات الصلاة: مهام، مواد ومعدل، اختبارات، مؤقت تركيز، إحصائيات، تنبيهات وودجت. يشتغل بدون إنترنت.
 
-- `www/` — الواجهة والمنطق (`core.js` منطق بدون واجهة، `app.js` الواجهة)
+- `docs/` — الواجهة والمنطق (`core.js` منطق بدون واجهة، `app.js` الواجهة)
 - `android/` — غلاف أندرويد (Java) و`build.sh`
 - `tests/` — الاختبارات
 
@@ -24,3 +24,9 @@ ANDROID_JAR=/path/android.jar KEYSTORE=/path/talab.jks KEYPASS=... android/build
 ```
 
 الناتج `talab-ilm.apk`. مفتاح التوقيع **غير موجود هنا عمداً**؛ لازم نفس المفتاح لتحديث نسخة مثبتة.
+
+## الموقع (GitHub Pages)
+
+الإعداد: Settings ← Pages ← Deploy from a branch ← `main` و`/docs`. الرابط: https://memex143780-jpg.github.io/claude-artifact/
+
+الموقع يعمل بدون إنترنت بعد أول فتح. بعد أي تعديل في `docs/` شغّل `node tools/sw-version.js` حتى يوصل التحديث للأجهزة، واختبر بـ `node tests/pwa.test.js`. التنبيهات في تطبيق أندرويد فقط.

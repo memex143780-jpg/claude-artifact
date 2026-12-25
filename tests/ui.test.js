@@ -3,7 +3,7 @@ const out = process.argv[2];
 (async () => { const b = await chromium.launch(), errs = [];
   const mk = async (when, opt = {}) => { const c = await b.newContext({viewport:{width:opt.w||390,height:800},deviceScaleFactor:1,timezoneId:'Europe/Istanbul',locale:'ar'}); const p = await c.newPage(); p.on('pageerror',e => errs.push(e.message)); p.on('console',m => m.type()==='error'&&errs.push(m.text())); await p.clock.install({time:new Date(when)});
     await p.addInitScript(o => { window.__s = []; window.__st = o.state||''; window.Native = {loadState:() => window.__st,saveState:s => window.__st = s,schedule:j => window.__s.push(JSON.parse(j)),notifGranted:() => o.granted!==false,isDark:() => !!o.dark,setBars(){},askNotif(){},testNotif(){},openSettings(){},copy(s){window.__cp=s},exportFile(n,t){window.__ex=[n,t]},importFile(){}}; },opt);
-    await p.goto('file://'+path.resolve(__dirname,'../www/index.html')); return p; };
+    await p.goto('file://'+path.resolve(__dirname,'../docs/index.html')); return p; };
   const wide = p => p.evaluate(() => document.documentElement.scrollWidth-innerWidth);
   const p = await mk('2026-12-25T14:00:00+03:00',{granted:false});
   const st = () => p.evaluate(() => JSON.parse(window.__st)), T = s => p.textContent(s);

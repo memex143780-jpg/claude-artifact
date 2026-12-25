@@ -1,4 +1,4 @@
-const t = require('node:test'), A = require('node:assert'), C = require('../www/core.js');
+const t = require('node:test'), A = require('node:assert'), C = require('../docs/core.js');
 const reset = f => { const s = C.DEF(); f && f(s); C.set(s); };
 t('الحساب الفلكي يطابق الجدول الأصلي ±2 د', () => { let mx = 0; for (const d in C.PT) C.calcTimes(d).forEach((v,i) => mx = Math.max(mx,Math.abs(v-C.PT[d][i]))); console.log('max diff',mx); A.ok(mx <= 2); A.equal(Object.keys(C.PT).length,45); A.ok(C.PT['2027-02-07'][5] === 19*60+56); });
 t('أوقات السنة كلها مرتبة', () => { reset(); for (let i=0;i<800;i++){ const d = C.addD('2026-12-01',i), x = C.times(d).t; for (let j=1;j<6;j++) A.ok(x[j] > x[j-1],d); A.ok(x[5] < 1440); } console.log('21 Jun', C.times('2027-06-21').t.map(m=>`${m/60|0}:${m%60}`).join(' ')); });

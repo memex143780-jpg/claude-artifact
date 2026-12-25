@@ -60,3 +60,12 @@ dialog label{display:block;margin-bottom:10px}.wd{display:flex;flex-wrap:wrap;ga
 @media(max-width:380px){.it{gap:7px;grid-template-columns:26px 68px minmax(0,1fr) 34px}.del{width:34px}h1{font-size:25px}.pt{font-size:12.5px}.pt b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .two+.mute,.three+.mute,.row+.mute{margin-top:10px}
+/* نوتش الآيفون وشريط الحالة */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#15553f;z-index:8}
+header{padding-top:calc(18px + env(safe-area-inset-top))}
+nav{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+dialog{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+@supports(-webkit-touch-callout:none){input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:start}}
