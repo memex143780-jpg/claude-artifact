@@ -11,5 +11,5 @@ const srv = http.createServer((q,r) => { const u = q.url.split('?')[0]; if (!u.s
   await p.evaluate(() => { navigator.canShare = undefined; }); const [d] = await Promise.all([p.waitForEvent('download'),p.click('#fx')]); const bk = fs.readFileSync(await d.path(),'utf8'); A.ok(JSON.parse(bk).courses);
   srv.closeAllConnections(); await new Promise(r => srv.close(r)); await c.setOffline(true);
   await p.goto(url+'?x=1'); A.ok(await p.isChecked('[data-c=fj]')); A.equal(await p.evaluate(() => document.fonts.load('16px Tajawal','س').then(f => f.length)),1);
-  await p.click('[data-v=more]'); await p.click('#rst'); await p.setInputFiles('#ff',{name:'b.json',mimeType:'application/json',buffer:Buffer.from(bk)}); await p.click('[data-v=today]'); await p.waitForFunction(() => document.querySelector('[data-c=fj]').checked);
+  await p.click('[data-v=more]'); await p.click('#rst'); await p.setInputFiles('#ff',{name:'b.json',mimeType:'application/json',buffer:Buffer.from(bk)}); await p.click('[data-v=faith]'); await p.waitForFunction(() => document.querySelector('[data-c=fj]').checked);
   A.deepEqual(errs,[]); A.deepEqual(bad,[]); console.log('PWA OK (offline)'); await b.close(); })().catch(e => { console.error(e); process.exit(1); });

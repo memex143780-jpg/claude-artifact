@@ -55,7 +55,7 @@ const DEF = () => ({ v:2,
     {id:'e4',c:'c4',ty:'Bütünleme',d:'',t:'',n:'تست، نفس المواضيع'}],
   checks:{}, hide:{}, extra:{}, notes:{}, ideas:[], sp:'2027-02-15', em:'auto',
   rec:[], ov:{}, hist:{}, foc:{}, adj:[0,0,0,0,0,0], hj:0, th:'auto', hd:false, tw:45, tb:15, timer:null,
-  nt:{p:0,t:'key',e:'on'}
+  nt:{p:0,t:'key',e:'on'}, hilm:[], fam:{}
 });
 // يقبل نسخ الصفحة القديمة (v1) والجديدة، ويرفض الشكل الغلط
 function normalize(o){
@@ -67,6 +67,7 @@ function normalize(o){
   R.v = 2; R.nt = Object.assign(D.nt, R.nt);
   R.courses = R.courses.filter(isO).map(c => ({...c, id:String(c.id), name:String(c.name||''), ak:Number(c.ak)||0, g:c.g||''}));
   R.exams = R.exams.filter(isO).map(e => ({...e, id:String(e.id), d:/^\d{4}-\d\d-\d\d$/.test(e.d)?e.d:'', t:/^\d\d:\d\d/.test(e.t)?e.t.slice(0,5):''}));
+  R.hilm = R.hilm.filter(isO).map(h => ({...h, at:Number(h.at)||0, b:Number(h.b)||0, a:Number(h.a)||0, h:Array.isArray(h.h) ? h.h : []}));
   R.ideas = R.ideas.filter(i => isO(i) && Array.isArray(i.q));
   R.adj = D.adj.map((_,i) => Number(R.adj[i])||0);
   if (!/^\d{4}-\d\d-\d\d$/.test(R.sp)) R.sp = D.sp;
@@ -86,6 +87,23 @@ function phaseOf(ds){
   return up.length ? {k:'study',label:'أسبوع اختبارات',up} : {k:'vac',label:'إجازة'};
 }
 const examMode = ph => S.em === 'on' || (S.em !== 'off' && (ph.k === 'exam' || ph.k === 'study'));
+
+// القسم: f إيمان، u جامعة، l يومي
+const FAITH = new Set(['sh','w0','az','fj','rf','ish','hf','eid','dh','kf','zr','du','w1','as','am','w2','if','mg','w3','is','w4','tr','wt','hq','v2']);
+const catOf = x => FAITH.has(x.id) ? 'f' : ['مذاكرة','دراسة','اختبار'].includes(x.tag) || x.id === 'v1' || x.id === 'es' || x.id.startsWith('pp') ? 'u' : 'l';
+// تجميع برنامج الإيمان حول الصلوات
+function faithBlocks(ds, items){
+  const [F,,D,A,M,I] = times(ds).t, fri = dparse(ds).getDay() === 5;
+  const B = [['الفجر',F,-1e9],['برنامج الإشراق',F+45,F+45],[fri ? 'الجمعة' : 'الظهر',D,D-80],['العصر',A,A],['المغرب',M,M],['العشاء والوتر',I,I]].map(([n,t,from]) => ({n,t,from,items:[]}));
+  items.forEach(x => B.filter(b => x.m >= b.from).pop().items.push(x));
+  return B.filter(b => b.items.length);
+}
+// ملخص سجل الحِلم
+function hilmStats(l, now){
+  const wk = 7*864e5, avg = (a,k) => a.length ? Math.round(a.reduce((s,x) => s+x[k],0)*10/a.length)/10 : null, cut = (a,b) => l.filter(x => x.at > now-a && x.at <= now-b);
+  const w = cut(wk,0), p = cut(2*wk,wk), c = {}; l.forEach(x => x.h.forEach(h => c[h] = (c[h]||0)+1));
+  return {n:w.length, before:avg(w,'b'), after:avg(w,'a'), pn:p.length, pafter:avg(p,'a'), top:Object.keys(c).sort((a,b) => c[b]-c[a]).slice(0,3).map(k => [k,c[k]])};
+}
 
 function plan(ds){
   const [F,SR,D,A,M,I] = times(ds).t, ph = phaseOf(ds), ex = examMode(ph), W = ex ? 5 : 10;
@@ -107,10 +125,14 @@ function plan(ds){
     add('du', M-60, 'آخر ساعة من الجمعة: دعاء');
   } else { add('w1', D-25, `ورد ${W} ص + الوضوء والتجهز`); add('zr', D, 'صلاة الظهر', '4 قبلها و2 بعدها + أذكار','فرض'); }
   if (!ram) add('lu', D+30, 'غداء صحي', 'دجاج / خضار / بطاطا — بدون غازي');
-  add('as', A, `صلاة العصر + أذكار المساء + ورد ${W} ص`, '','فرض');
+  add('as', A, 'صلاة العصر', 'أذكار بعد الصلاة','فرض');
+  add('am', A+15, 'أذكار المساء');
+  add('w2', A+20, `ورد التلاوة: ${W} ص`);
   if (ram) add('if', M, 'الإفطار على تمر وماء', 'للصائم دعوة عند فطره','رمضان');
-  add('mg', M, `صلاة المغرب + ورد ${W} ص`, 'ركعتان بعدها + أذكار','فرض');
-  add('is', I, `صلاة العشاء + ورد ${W} ص`, 'ركعتان بعدها + أذكار','فرض');
+  add('mg', M, 'صلاة المغرب', 'ركعتان بعدها + أذكار','فرض');
+  add('w3', M+15, `ورد التلاوة: ${W} ص`);
+  add('is', I, 'صلاة العشاء', 'ركعتان بعدها + أذكار','فرض');
+  add('w4', I+10, `ورد التلاوة: ${W} ص`);
   const late = ram ? 70 : 0;
   if (ram) add('tr', I+15, 'صلاة التراويح', 'مع الإمام حتى ينصرف','رمضان');
   add('hm', I+20+late, 'ارجع البيت مباشرة — لا لفّ', 'هنا كان يضيع الوقت');
@@ -153,8 +175,9 @@ function plan(ds){
   }
   L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; });
   const on = L.filter(x => !(S.ov[x.id]||{}).off);
-  (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1}));
-  S.rec.filter(r => r.days.includes(wd) && (!r.from || ds >= r.from)).forEach(r => on.push({id:r.id,m:toM(r.t),x:r.x,n:r.n||'',tag:'أسبوعي',own:2}));
+  (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,c:e.c||'l'}));
+  S.rec.filter(r => r.days.includes(wd) && (!r.from || ds >= r.from)).forEach(r => on.push({id:r.id,m:toM(r.t),x:r.x,n:r.n||'',tag:'أسبوعي',own:2,c:r.c||'u'}));
+  on.forEach(x => x.c = x.c || catOf(x));
   const hid = S.hide[ds] || [], items = on.filter(x => !hid.includes(x.id)).sort((a,b) => a.m-b.m);
   return {ph, ex, ram, items, hidden:on.length-items.length};
 }
@@ -179,4 +202,4 @@ function alarms(now = Date.now(), n = 30){
   return out.sort((a,b) => a.at-b.at);
 }
 const need = (v,w,t) => w >= 100 ? NaN : Math.max(0,Math.ceil(((t-v*w/100)/(1-w/100))*10-1e-6)/10);
-if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,set:o => S = o,get:() => S};
+if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,set:o => S = o,get:() => S};
