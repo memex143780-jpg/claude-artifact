@@ -1,0 +1,2 @@
+<resources><string name="app">طلب العلم</string><string name="widget">الصلاة القادمة</string><color name="green">#15553F</color><color name="bg">#F5F1E8</color>
+<style name="App" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/bg</item><item name="android:statusBarColor">@color/green</item><item name="android:colorAccent">#1B6B4F</item></style></resources>

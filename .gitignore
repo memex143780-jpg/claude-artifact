@@ -1,0 +1,10 @@
+keys/
+*.jks
+*.keystore
+password.txt
+.env*
+android/build/
+*.apk
+*.idsig
+*.zip
+node_modules/
