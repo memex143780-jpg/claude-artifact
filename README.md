@@ -27,6 +27,6 @@ ANDROID_JAR=/path/android.jar KEYSTORE=/path/talab.jks KEYPASS=... android/build
 
 ## الموقع (GitHub Pages)
 
-الإعداد: Settings ← Pages ← Deploy from a branch ← `main` و`/docs`. الرابط: https://memex143780-jpg.github.io/claude-artifact/
+الإعداد: Settings ← Pages ← Deploy from a branch ← `main` و`/ (root)`. الرابط: https://memex143780-jpg.github.io/claude-artifact/docs/ (الصفحة الرئيسية تحوّل له؛ تغيير المجلد يكسر الأيقونات المثبتة)
 
 الموقع يعمل بدون إنترنت بعد أول فتح. بعد أي تعديل في `docs/` شغّل `node tools/sw-version.js` حتى يوصل التحديث للأجهزة، واختبر بـ `node tests/pwa.test.js`. التنبيهات في تطبيق أندرويد فقط.
