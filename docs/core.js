@@ -89,8 +89,8 @@ function phaseOf(ds){
 const examMode = ph => S.em === 'on' || (S.em !== 'off' && (ph.k === 'exam' || ph.k === 'study'));
 
 // القسم: f إيمان، u جامعة، l يومي
-const FAITH = new Set(['sh','w0','az','fj','rf','ish','hf','eid','dh','kf','zr','du','w1','as','am','w2','if','mg','w3','is','w4','tr','wt','hq','v2']);
-const catOf = x => FAITH.has(x.id) ? 'f' : ['مذاكرة','دراسة','اختبار','مسار'].includes(x.tag) || x.id === 'v1' || x.id === 'es' || x.id.startsWith('pp') ? 'u' : 'l';
+const FAITH = new Set(['sh','w0','az','fj','rf','ish','hf','eid','dh','kf','zr','du','w1','as','am','w2','if','mg','w3','is','w4','tr','wt','hq','v2','shr']);
+const catOf = x => FAITH.has(x.id) ? 'f' : ['مذاكرة','دراسة','اختبار'].includes(x.tag) || x.id === 'v1' || x.id === 'es' || x.id.startsWith('pp') ? 'u' : 'l';
 // تجميع برنامج الإيمان حول الصلوات
 function faithBlocks(ds, items){
   const [F,,D,A,M,I] = times(ds).t, fri = dparse(ds).getDay() === 5;
@@ -173,8 +173,8 @@ function plan(ds){
     add('p2', we ? A+60 : D+60, `مذاكرة: ${pick(1,'مادة')}`, '','دراسة');
     add('p3', M+(ram?45:25), 'مراجعة سريعة لدروس اليوم + تلخيص صفحة', '','دراسة');
   }
-  // مسار شراك بعد العشاء، إلا ليلة الاختبار. في رمضان والصيف (العشاء متأخر) بعد العصر
-  if (!S.exams.some(e => e.d === addD(ds,1))) add('shr', ram || I > 1260 ? A+60 : I+60, 'مسار شراك: مقرر اليوم', 'ابدأ بعشر دقايق بس، والباقي يجي','مسار');
+  // مسار إشراق بعد العشاء، إلا ليلة الاختبار. في رمضان والصيف (العشاء متأخر) بعد العصر
+  if (!S.exams.some(e => e.d === addD(ds,1))) add('shr', ram || I > 1260 ? A+60 : I+60, 'مسار إشراق: مقرر اليوم', 'ابدأ بعشر دقايق بس، والباقي يجي','مسار');
   L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; if (o && o.c) x.c = o.c; });
   const on = L.filter(x => !(S.ov[x.id]||{}).off);
   (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,c:e.c||'l'}));
@@ -192,7 +192,7 @@ const NUDGE = [
   ['غربت الشمس وما بدأت','هذا اليوم انكتب، والباقي منه قليل. لا تكمله تأجيل. جلسة وحدة قبل العشاء تفرق عن صفر.'],
   ['آخر فرصة اليوم','بتنام وأنت تقول «بكرة»؟ قلتها أمس. عشر دقايق الحين، ونم وأنت بادي مو مأجّل.']];
 function nudge(ds, items, ch, m){
-  const u = items.filter(x => x.c === 'u'); if (!u.length) return null;
+  const u = items.filter(x => x.c === 'u' || x.id === 'shr'); if (!u.length) return null;
   const n = u.filter(x => ch[x.id]).length, late = u.filter(x => x.m+30 < m && !ch[x.id]).length, {t} = times(ds);
   if (n === u.length) return {k:'ok',h:'خلصت كل اللي عليك',b:'هذا أنت لما تضبط نفسك. احمد الله وارتح، تستاهل.'};
   if (n && late) return {k:'mid',h:`بدأت، بس عليك ${late} متأخرة`,b:'البداية أصعب شيء وعدّيتها. لا توقف هنا، خذ اللي بعدها.'};
