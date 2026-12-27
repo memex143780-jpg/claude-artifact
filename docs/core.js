@@ -69,7 +69,7 @@ const DEF = () => ({ v:2, mig:1,
     ...BUT.map(([c,d,t],i) => ({id:'e'+(i+3),c,ty:'Bütünleme',d,t,n:''}))],
   checks:{}, hide:{}, extra:{}, notes:{}, ideas:[], sp:'2027-02-15', em:'auto',
   rec:[], ov:{}, hist:{}, foc:{}, adj:[0,0,0,0,0,0], hj:0, th:'auto', hd:false, tw:45, tb:15, timer:null,
-  nt:{p:0,t:'key',e:'on'}, hilm:[], fam:{}
+  nt:{p:0,t:'key',e:'on'}, hilm:[], fam:{}, ses:{}
 });
 // يقبل نسخ الصفحة القديمة (v1) والجديدة، ويرفض الشكل الغلط
 function normalize(o){
@@ -114,6 +114,17 @@ function faithBlocks(ds, items){
   const B = [['الفجر',F,-1e9],['برنامج الإشراق',F+45,F+45],[fri ? 'الجمعة' : 'الظهر',D,D-80],['العصر',A,A],['المغرب',M,M],['العشاء والوتر',I,I]].map(([n,t,from]) => ({n,t,from,items:[]}));
   items.forEach(x => B.filter(b => x.m >= b.from).pop().items.push(x));
   return B.filter(b => b.items.length);
+}
+// جلسات التثبيت: k نوعها (u مذاكرة، v مقطع مسار إشراق)، وlen مدتها بالدقائق
+const LESSON = new Set(['ish','hf','shr','v2','hq','ses-shr']);
+const sesOf = x => x.id === 'shr' || x.sk === 'v' ? {k:'v',len:60} : x.c === 'u' && x.tag !== 'اختبار' && !x.id.startsWith('pp') && x.id !== 'es' ? {k:'u',len:45} : null;
+const PASS = 80;
+function claudePrompt(k, name, sum, par){
+  const L = [k === 'v' ? `شفت مقطع شرعي بعنوان: ${name}.` : `أذاكر: ${name}.`];
+  if (sum) L.push('ملخصي بكلامي:\n'+sum);
+  if (par && par.length) L.push('الفقرات اللي صنفتها:\n'+par.map(p => `- (${p.k}) ${p.x}`).join('\n'));
+  L.push('اسألني 10 أسئلة، سؤال واحد كل مرة، وانتظر جوابي قبل السؤال اللي بعده. ابدأ بالسهل ثم الأصعب.', k === 'v' ? 'إذا كان في ملخصي غلط أو شيء ما تتأكد منه، نبّهني وقل لي أسأل شيخي، ولا تفتي من عندك.' : 'خلّ نصها اختيار من متعدد بالتركي مثل الاختبار، واشرح لي الغلط بالعربي.', 'في الآخر أعطني نسبتي من 100، ووش لازم أعيده.');
+  return L.join('\n\n');
 }
 // ملخص سجل الحِلم
 function hilmStats(l, now){
@@ -203,7 +214,7 @@ function plan(ds){
   if (!S.exams.some(e => e.d === addD(ds,1))) add('shr', ram || I > 1260 ? A+60 : I+60, 'مسار إشراق: مقرر اليوم', 'ابدأ بعشر دقايق بس، والباقي يجي','مسار');
   L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; if (o && o.c) x.c = o.c; });
   const on = L.filter(x => !(S.ov[x.id]||{}).off);
-  (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,c:e.c||'l'}));
+  (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,sk:e.sk,c:e.c||'l'}));
   S.rec.filter(r => r.days.includes(wd) && (!r.from || ds >= r.from)).forEach(r => on.push({id:r.id,m:toM(r.t),x:r.x,n:r.n||'',tag:'أسبوعي',own:2,c:r.c||'u'}));
   on.forEach(x => x.c = x.c || catOf(x));
   const hid = S.hide[ds] || [], items = on.filter(x => !hid.includes(x.id)).sort((a,b) => a.m-b.m);
@@ -248,4 +259,4 @@ function alarms(now = Date.now(), n = 30){
   return out.sort((a,b) => a.at-b.at);
 }
 const need = (v,w,t) => w >= 100 ? NaN : Math.max(0,Math.ceil(((t-v*w/100)/(1-w/100))*10-1e-6)/10);
-if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,set:o => S = o,get:() => S};
+if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,sesOf,claudePrompt,set:o => S = o,get:() => S};

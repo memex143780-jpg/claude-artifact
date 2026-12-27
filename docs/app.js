@@ -57,12 +57,15 @@ function renderToday(){
   $('ptnote').textContent = tt.exact ? 'من جدول الأوقات اللي أرسلته.' : 'محسوبة فلكياً لنفس منطقتك — ممكن تفرق دقيقة أو دقيقتين.';
   $('hd').checked = S.hd;
   const list = l => { const past = isT ? l.filter(x => x.m <= nowMin()) : [], nowId = past.length ? past[past.length-1].id : null;
-    return x => S.hd && ch[x.id] ? '' : `<div class="it${ch[x.id] ? ' done' : ''}${x.id === nowId ? ' now' : ''}"><input type="checkbox" data-c="${esc(x.id)}" ${ch[x.id] ? 'checked' : ''} aria-label="تم: ${esc(x.x)}"><div class="t">${fmt(x.m)}</div>
+    return x => S.hd && ch[x.id] ? '' : `<div class="it${ch[x.id] ? ' done' : ''}${x.id === nowId ? ' now' : ''}"><input type="checkbox" data-c="${esc(x.id)}" ${ch[x.id] ? 'checked' : ''} aria-label="تم: ${esc(x.x)}"><div class="t">${fmt(x.m)}${sesOf(x) ? `<small>إلى ${fmt(x.m+sesOf(x).len).slice(0,-2)}</small>` : ''}</div>
     <button class="b" type="button" data-e="${esc(x.id)}"><span class="x">${esc(x.x)}</span>${x.tag ? `<span class="tag">${esc(x.tag)}</span>` : ''}${x.n ? `<small>${esc(x.n)}</small>` : ''}</button>
-    <button class="del" data-h="${esc(x.id)}" type="button" aria-label="إخفاء لهذا اليوم">${X}</button></div>`; };
+    <button class="del" data-h="${esc(x.id)}" type="button" aria-label="إخفاء لهذا اليوم">${X}</button>${sesOf(x) ? `<button class="go1" type="button" data-ses="${esc(x.id)}">${sesDone(ds,x.id) ? 'ثبتت ✓ افتحها' : 'ابدأ الجلسة'}</button>` : ''}</div>`; };
   const by = k => P.items.filter(x => x.c === k), f = by('f'), fr = list(f);
   $('l-f').innerHTML = faithBlocks(ds,f).map(b => { const n = b.items.filter(x => ch[x.id]).length; return `<div class="card blk${n === b.items.length ? ' full' : ''}"><div class="between"><h2>${b.n} <span class="bt">${fmt(b.t)}</span></h2><span class="mute">${n}/${b.items.length}</span></div>${b.items.map(fr).join('')}</div>`; }).join('');
   for (const [k,none] of [['u','ما فيه مذاكرة في هذا اليوم.'],['l','ما فيه مهام في هذا اليوم.']]){ const l = by(k); $('l-'+k).innerHTML = l.map(list(l)).join('') || `<p class="mute">${l.length ? 'ما شاء الله، خلصتها كلها.' : none}</p>`; }
+  const les = f.filter(x => LESSON.has(x.id) || sesOf(x)); $('l-s').innerHTML = les.map(list(les)).join('') || '<p class="mute">ما فيه دروس في هذا اليوم.</p>';
+  const nextUp = l => { if (!isT) return ''; const m = nowMin(), a = l.filter(x => !ch[x.id]), on = a.find(x => sesOf(x) && x.m <= m && m < x.m+sesOf(x).len), n = a.find(x => x.m > m), w = n && n.m-m; return on ? `الحين وقت: ${on.x}. باقي ${on.m+sesOf(on).len-m} د` : n ? `الجاية بعد ${w >= 60 ? Math.floor(w/60)+' س ' : ''}${w%60} د: ${n.x}` : ''; };
+  $('nx-u').textContent = nextUp(by('u')); $('nx-f').textContent = nextUp(les);
   document.querySelectorAll('.unhide').forEach(b => b.hidden = !P.hidden);
   const up = upcoming(today()), nx = up[0], dd = nx && nx.d ? diffD(nx.d,today()) : null;
   $('focus').innerHTML = '<h2>وش المهم الحين؟</h2>'+(nx ? `<p>أقرب اختبار: <b>${esc(short(course(nx.c).name))}</b> (${esc(nx.ty)}) — <span class="cdn">${left(dd)}${nx.t && dd !== null ? ' الساعة '+fmt(toM(nx.t)) : ''}</span></p><p class="mute">الاختبارات الباقية: ${up.length}. ركّز على الأقرب، والباقي له وقته.</p>` : '<p>ما فيه اختبارات باقية. ركّز على الحفظ وتحضير الربيع.</p>');
@@ -136,6 +139,7 @@ function renderTimer(){
   if (T && T.end <= now){ if (T.k === 'w'){ const d = dstr(new Date(T.end)); S.foc[d] = (S.foc[d]||0)+T.len; toast('خلصت الجلسة. ابدأ راحتك.'); } S.timer = null; brk = T.k === 'w'; save(); renderStats(); return renderTimer(); }
   const s = T ? Math.ceil((T.end-now)/1000) : (brk ? S.tb : S.tw)*60;
   $('clock').textContent = pad(Math.floor(s/60))+':'+pad(s%60);
+  $('e-c').textContent = !T && !brk && sx ? pad(sx.len)+':00' : $('clock').textContent; $('e-go').textContent = T ? 'إيقاف المؤقت' : brk ? 'ابدأ الراحة' : 'ابدأ المؤقت';
   $('tmsg').textContent = T ? (T.k === 'w' ? 'ركّز على شيء واحد، والجوال بعيد' : 'راحة — تحرك واشرب ماء') : brk ? 'وقت الراحة' : 'اكتب هدف الجلسة قبل ما تبدأ';
   $('tgo').hidden = !!T; $('tgo').textContent = brk ? 'ابدأ الراحة' : 'ابدأ الجلسة'; $('tstop').hidden = !T && !brk; $('tstop').textContent = T ? 'إيقاف' : 'تخطّي الراحة';
 }
@@ -144,7 +148,7 @@ let brk = false;
 const IQ = ['مين بيستفيد منه بالضبط؟','هل فيه مثله موجود؟ (علّم لو ما فيه)','يقربني من أهدافي (الدراسة، الحفظ، الحملة)؟'];
 function renderMore(){
   $('sp').value = S.sp; $('em').value = S.em; $('hj').value = S.hj; $('th').value = S.th; $('n-p').value = S.nt.p; $('n-t').value = S.nt.t; $('n-e').value = S.nt.e;
-  $('ncard').hidden = !N; if (N) $('nst').textContent = N.notifGranted() ? 'التنبيهات شغّالة وتشتغل والتطبيق مقفل.' : 'التنبيهات موقوفة من الجهاز. اضغط «جرّب تنبيه» للسماح.';
+  $('ncard').hidden = !N; $('upc').hidden = !!N || !('serviceWorker' in navigator); if (N) $('nst').textContent = N.notifGranted() ? 'التنبيهات شغّالة وتشتغل والتطبيق مقفل.' : 'التنبيهات موقوفة من الجهاز. اضغط «جرّب تنبيه» للسماح.';
   if (!$('adj').contains(document.activeElement)) $('adj').innerHTML = PN.map((n,i) => `<label>${n}<input type="number" min="-60" max="60" data-a="${i}" value="${S.adj[i]}"></label>`).join('');
   $('recs').innerHTML = S.rec.map(r => `<div class="li"><div><b>${esc(r.x)}</b><div class="mute">${r.days.map(d => DAYS[d]).join('، ')} · ${fmt(toM(r.t))}</div></div><button type="button" data-re="${esc(r.id)}">تعديل</button></div>`).join('') || '<p class="mute">أضف محاضراتك مرة وحدة، وتطلع كل أسبوع في يومها.</p>';
   const off = Object.keys(S.ov).filter(k => S.ov[k].off);
@@ -166,7 +170,7 @@ $('fam').onclick = e => { const b = e.target.closest('[data-f]'); if (b){ S.fam[
 $('hf').onsubmit = e => { e.preventDefault(); const x = {id:uid('h'),at:Date.now(),b:Number($('h-b').value),a:Number($('h-a').value),h:[...$('h-h').querySelectorAll('input:checked')].map(i => i.value),n:$('h-n').value.trim()}; change('انحفظ الموقف. الله يعينك ويقويك.',() => S.hilm.push(x)); e.target.reset(); ['a','b'].forEach(k => $('h-'+k+'v').textContent = $('h-'+k).value); };
 $('h-l').onclick = e => { const b = e.target.closest('[data-hd]'); if (b) change('انحذف الموقف',() => S.hilm = S.hilm.filter(x => x.id !== b.dataset.hd)); };
 $('nav').onclick = e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); };
-window.appBack = () => { if ($('sheet').open){ $('sheet').close(); return true; } if (tab !== 'faith'){ go('faith'); return true; } if (cur !== today()){ cur = today(); renderToday(); return true; } return false; };
+window.appBack = () => { if ($('ses').open){ $('ses').close(); return true; } if ($('sheet').open){ $('sheet').close(); return true; } if (tab !== 'faith'){ go('faith'); return true; } if (cur !== today()){ cur = today(); renderToday(); return true; } return false; };
 window.appResume = () => { if (purge()) save(); cur = last === today() ? cur : today(); last = today(); renderAll(); sync(); };
 window.appImport = txt => { try { const o = normalize(JSON.parse(txt)); change('تم الاستيراد',() => S = o); $('io').value = ''; } catch(e){ toast('النص أو الملف غير صحيح، وبياناتك ما تغيرت.'); } };
 window.appMsg = m => toast(m);
@@ -175,15 +179,37 @@ $('prev').onclick = () => { cur = addD(cur,-1); renderToday(); }; $('next').oncl
 $('hd').onchange = e => { S.hd = e.target.checked; save(); renderToday(); };
 const snap = ds => { const P = plan(ds), c = S.checks[ds]||{}; S.hist[ds] = {d:P.items.filter(x => c[x.id]).length,n:P.items.length}; };
 const listonchange = e => { const id = e.target.dataset.c; if (!id) return; const c = S.checks[cur] = S.checks[cur] || {}; if (e.target.checked) c[id] = 1; else delete c[id]; snap(cur); save(); renderToday(); };
-const listonclick = e => { const h = e.target.closest('[data-h]'), b = e.target.closest('[data-e]'); if (b) return openSheet(b.dataset.e); if (!h) return; const id = h.dataset.h;
+const listonclick = e => { const se = e.target.closest('[data-ses]'); if (se) return openSes(se.dataset.ses); const h = e.target.closest('[data-h]'), b = e.target.closest('[data-e]'); if (b) return openSheet(b.dataset.e); if (!h) return; const id = h.dataset.h;
   change('انحذفت من هذا اليوم',() => { const ex = S.extra[cur]; if (ex && ex.some(x => x.id === id)) S.extra[cur] = ex.filter(x => x.id !== id); else (S.hide[cur] = S.hide[cur] || []).push(id); if (S.hist[cur]) snap(cur); }); };
-['l-f','l-u','l-l'].forEach(i => { $(i).onchange = listonchange; $(i).onclick = listonclick; });
+['l-f','l-u','l-l','l-s'].forEach(i => { $(i).onchange = listonchange; $(i).onclick = listonclick; });
 document.querySelectorAll('.unhide').forEach(b => b.onclick = () => { delete S.hide[cur]; save(); renderToday(); });
 JF.forEach(k => $(k).oninput = () => { (S.notes[cur] = S.notes[cur] || {})[k] = $(k).value; save(); renderJournal(); });
 $('jl').onclick = e => { const b = e.target.closest('[data-j]'); if (b){ cur = b.dataset.j; renderToday(); document.querySelector('.jr').scrollIntoView(); } };
 $('fill').onclick = () => { const c = S.checks[cur]||{}, old = $('did').value.trim(), add = plan(cur).items.filter(x => c[x.id] && !old.includes(x.x)).map(x => '• '+x.x);
   if (!add.length) return toast(old ? 'كل المهام المنجزة مكتوبة.' : 'ما علّمت على أي مهمة في هذا اليوم.'); change('انضافت مهامك المنجزة',() => (S.notes[cur] = S.notes[cur] || {}).did = [old,...add].filter(Boolean).join('\n')); };
 document.querySelectorAll('.ndg').forEach(e => e.onclick = v => { if (!v.target.closest('[data-ten]')) return; brk = false; S.timer = {k:'w',len:10,end:Date.now()+600000}; save(); go('uni'); document.querySelector('[data-s=timer]').click(); renderTimer(); });
+
+// جلسة التثبيت
+const sesDone = (ds,id) => Number(((S.ses[ds]||{})[id]||{}).q) >= PASS;
+const STEPS = {u:['حدد هدف: وش بتعرف بعد 45 دقيقة؟','اقرأ فقرة فقرة، وصنّفها تحت','غطِّ الكتاب واكتب «الحفظ» من ذاكرتك','اشرح «الفهم» بكلامك بصوت عالي','اختبر نفسك مع Claude'],
+  v:['اكتب عنوان المقطع','شفه ووقّف كل 10 دقايق واكتب سطر','لخّصه في 5 أسطر بدون ما ترجع له','اختبر نفسك مع Claude','اختر شيء واحد تطبقه الليلة']};
+let sx = null;
+const sd = () => { const d = S.ses[sx.ds] = S.ses[sx.ds] || {}; return d[sx.id] = d[sx.id] || {st:{},par:[],s:'',v:'',q:''}; };
+function openSes(id){ if (!S.timer) brk = false; const x = plan(cur).items.find(i => i.id === id); if (!x) return; const o = sesOf(x), d = (S.ses[cur]||{})[id] || {};
+  sx = {id,ds:cur,k:o.k,len:o.len,x:x.x,m:x.m,c:x.c}; $('e-h').textContent = x.x; $('e-vl').hidden = o.k !== 'v'; $('e-par').hidden = o.k !== 'u'; $('e-v').value = d.v||''; $('e-s').value = d.s||''; $('e-q').value = d.q ?? ''; $('e-px').value = '';
+  drawSes(); renderTimer(); $('ses').showModal(); $('ses').scrollTop = 0; }
+function drawSes(){ const d = (S.ses[sx.ds]||{})[sx.id] || {st:{},par:[]}, q = d.q === '' || d.q === undefined ? null : Number(d.q);
+  $('e-st').innerHTML = STEPS[sx.k].map((t,i) => `<label class="stp"><input type="checkbox" data-st="${i}" ${d.st[i] ? 'checked' : ''}>${t}</label>`).join('');
+  $('e-pl').innerHTML = ['حفظ','فهم','عبور'].map(k => { const l = d.par.map((p,i) => ({...p,i})).filter(p => p.k === k); return l.length ? `<p class="mute gap">${k} (${l.length})</p>`+l.map(p => `<div class="li"><span>${esc(p.x)}</span><button class="del" type="button" data-pd="${p.i}" aria-label="حذف الفقرة">${X}</button></div>`).join('') : ''; }).join('');
+  $('e-r').innerHTML = q === null ? '<p class="mute gap">تحتاج 80 أو أكثر عشان تثبت.</p>' : q >= PASS ? '<p class="res">ثبتت، ما شاء الله.</p><button class="pri" type="button" data-ok>علّمها منجزة</button>' : '<p class="res">ما ثبتت للحين. لا تنتقل للجديد.</p><button class="pri" type="button" data-re>أعدها بكرة</button>'; }
+$('e-st').onchange = e => { const i = e.target.dataset.st; if (e.target.checked) sd().st[i] = 1; else delete sd().st[i]; save(); };
+[['e-v','v'],['e-s','s'],['e-q','q']].forEach(([i,k]) => $(i).oninput = e => { sd()[k] = k === 'q' && e.target.value !== '' ? Math.max(0,Math.min(100,Number(e.target.value))) : e.target.value; save(); if (k === 'q') drawSes(); });
+$('e-par').onclick = e => { const b = e.target.closest('[data-pk]'), r = e.target.closest('[data-pd]'); if (b){ const x = $('e-px').value.trim(); if (!x) return $('e-px').focus(); sd().par.push({x,k:b.dataset.pk}); $('e-px').value = ''; $('e-px').focus(); } else if (r) sd().par.splice(Number(r.dataset.pd),1); else return; save(); drawSes(); };
+$('e-go').onclick = () => { if (S.timer){ S.timer = null; brk = false; } else { const k = brk ? 'b' : 'w', len = brk ? S.tb : sx.len; brk = false; S.timer = {k,len,end:Date.now()+len*60000}; } save(); renderTimer(); };
+$('e-cp').onclick = async () => { const d = sd(), b = $('e-cp'), t = claudePrompt(sx.k,sx.k === 'v' ? d.v || sx.x : sx.x,d.s,d.par); try { if (N) N.copy(t); else await navigator.clipboard.writeText(t); b.textContent = 'انتسخ، الصقه في Claude'; } catch(e){ b.textContent = 'ما انتسخ، جرّب مرة ثانية'; } setTimeout(() => b.textContent = 'انسخ الطلب لـ Claude',3000); };
+$('e-r').onclick = e => { const nd = addD(sx.ds,1); if (e.target.closest('[data-ok]')){ $('ses').close(); const c = S.checks[sx.ds] = S.checks[sx.ds] || {}; c[sx.id] = 1; snap(sx.ds); save(); renderToday(); toast('انحسبت لك. الله يثبّتك.'); }
+  else if (e.target.closest('[data-re]')){ $('ses').close(); const x = 'إعادة تثبيت: '+(sd().v || sx.x).replace(/^إعادة تثبيت: /,''); if ((S.extra[nd]||[]).some(i => i.x === x)) return toast('الإعادة موجودة في بكرة.'); change('انضافت الإعادة لبكرة',() => (S.extra[nd] = S.extra[nd] || []).push({id:uid('x'),x,t:pad(Math.floor(sx.m/60)%24)+':'+pad(sx.m%60),n:'ثبّتها قبل أي شيء جديد',c:sx.c,sk:sx.k})); } };
+$('e-x').onclick = () => $('ses').close(); $('ses').onclose = () => renderToday();
 
 // نافذة المهمة
 let ed = null;
@@ -205,7 +231,7 @@ $('sf').onsubmit = e => { e.preventDefault(); if (ed.fix) return $('sheet').clos
   if (!x || !t || (wk && !days.length)) return $('s-e').textContent = !x ? 'اكتب المهمة' : !t ? 'حدد الوقت' : 'اختر يوم واحد على الأقل';
   $('sheet').close(); change(ed.id ? 'تم التعديل' : 'انضافت المهمة',() => { const c = $('s-k').value, old = S.rec.find(r => r.id === ed.id), id = ed.id || uid('x');
     S.rec = S.rec.filter(r => r.id !== id); if (S.extra[cur]) S.extra[cur] = S.extra[cur].filter(r => r.id !== id);
-    if (wk) S.rec.push({id,x,t,n,c,days,from:old ? old.from : cur}); else (S.extra[cur] = S.extra[cur] || []).push({id,x,t,n,c}); }); };
+    if (wk) S.rec.push({id,x,t,n,c,days,from:old ? old.from : cur}); else (S.extra[cur] = S.extra[cur] || []).push({id,x,t,n,c,...(ed.it && ed.it.sk ? {sk:ed.it.sk} : {})}); }); };
 $('s-del').onclick = () => { $('sheet').close(); change(ed.own ? 'انحذفت المهمة' : 'توقفت المهمة',() => { if (!ed.own) S.ov[ed.id] = {off:1,x:ed.it.x}; else { S.rec = S.rec.filter(r => r.id !== ed.id); if (S.extra[cur]) S.extra[cur] = S.extra[cur].filter(r => r.id !== ed.id); } }); };
 $('recs').onclick = e => { const b = e.target.closest('[data-re]'); if (b) openSheet(b.dataset.re); };
 $('offs').onclick = e => { const b = e.target.closest('[data-on]'); if (b) change('رجعت المهمة',() => delete S.ov[b.dataset.on]); };
@@ -245,9 +271,12 @@ $('rst').onclick = () => change('رجع الافتراضي',() => S = DEF());
 if (purge()) save();
 document.body.dataset.t = 'faith'; $('h1').textContent = H1.faith; document.querySelector('.slot').appendChild($('dayc'));
 renderAll(); sync();
-setInterval(() => { if (S.timer || tab === 'uni') renderTimer(); },1000);
+setInterval(() => { if (S.timer || tab === 'uni' || $('ses').open) renderTimer(); },1000);
 setInterval(() => { const t = today(); if (last !== t) return window.appResume(); renderHeader(); if (cur === t) renderToday(); },30000);
 document.addEventListener('visibilitychange',() => { if (document.hidden){ if (syncT) sync(); } else if (!N) window.appResume(); });
 $('ios').hidden = !IOS || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-if (!N && 'serviceWorker' in navigator && location.protocol.startsWith('http')){ const had = !!navigator.serviceWorker.controller; let once = false; navigator.serviceWorker.addEventListener('controllerchange',() => { if (had && !once && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ once = true; location.reload(); } }); navigator.serviceWorker.register('sw.js').catch(() => {}); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }
+if (!N && 'serviceWorker' in navigator && location.protocol.startsWith('http')){ const had = !!navigator.serviceWorker.controller; let once = false; navigator.serviceWorker.addEventListener('controllerchange',() => { if (had && !once && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ once = true; location.reload(); } }); navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r => {
+    const check = () => r.update().catch(() => {}); document.addEventListener('visibilitychange',() => { if (!document.hidden) check(); });
+    $('upb').onclick = async () => { $('upv').textContent = 'أبحث عن تحديث…'; try { await r.update(); const w = r.installing || r.waiting; if (!w){ $('upv').textContent = 'عندك آخر نسخة.'; return; } w.addEventListener('statechange',() => { if (w.state === 'activated' && !once){ once = true; location.reload(); } if (w.state === 'redundant') $('upv').textContent = 'ما اكتمل التحديث. جرّب مرة ثانية.'; }); } catch(e){ $('upv').textContent = 'ما قدرت أتصل. تأكد من الإنترنت.'; } }; }).catch(() => {});
+  caches.keys().then(k => { const v = k.filter(x => x.startsWith('talab-ilm-')).pop(); $('upv').textContent = 'يتحدث لحاله لما تفتحه والإنترنت شغّال. بياناتك ما تنمسح.'+(v ? ' رقم النسخة: '+v.slice(10,16) : ''); }).catch(() => {}); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }
 }

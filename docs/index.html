@@ -28,12 +28,16 @@
   <div class="card" id="ios" hidden><h2>أضفه للشاشة الرئيسية</h2><p>في سفاري اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». افتحه بعدها من الأيقونة.</p><p class="mute">أضفه قبل ما تدخل بياناتك: بيانات الأيقونة منفصلة عن بيانات سفاري.</p></div>
   <div class="card" id="askn" hidden><h2>فعّل التنبيهات</h2><p class="mute">يذكّرك بالصلوات والاختبارات وجلسات المذاكرة، حتى والتطبيق مقفل.</p><button class="pri" id="asknb" type="button">تفعيل</button></div>
 <section class="view on" id="v-faith">
-  <div class="seg"><button type="button" data-s="prog" class=on>برنامج اليوم</button><button type="button" data-s="times">جدول الصلوات</button><button type="button" data-s="hab">التزامي</button></div>
+  <div class="seg"><button type="button" data-s="prog" class=on>برنامج اليوم</button><button type="button" data-s="less">الدروس</button><button type="button" data-s="times">الصلوات</button><button type="button" data-s="hab">التزامي</button></div>
 <div class="pane on" id="p-prog">
 <div class="slot"></div>
   <div class="card"><div class="pt" id="pt"></div><p class="mute" id="ptnote"></p></div>
   <div id="l-f"></div>
   <div class="row"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button></div>
+</div>
+<div class="pane" id="p-less">
+  <div class="card"><h2>دروس اليوم</h2><p class="nxt" id="nx-f"></p><div id="l-s"></div></div>
+  <div class="card"><h2>كيف أثبّت المقطع؟</h2><ol class="how"><li><b>مقطع واحد في الليلة.</b> لو قصير (أقل من 15 دقيقة) خذ اثنين، ولا تزيد.</li><li>وقّفه كل 10 دقايق، واكتب سطر من ذاكرتك.</li><li>لخّصه في 5 أسطر بدون ما ترجع له.</li><li>خلّ Claude يسألك 10 أسئلة.</li><li>جبت 80% أو أكثر؟ ثبت. أقل؟ تعيده بكرة، وما تفتح مقطع جديد.</li></ol><p class="les">«سهل وبسيط» هي الحيلة اللي تخليك تعدّي بدون تثبيت. لو سهل فعلاً، بتجيب 80% بسرعة. أثبتها.</p></div>
 </div>
 <div class="pane" id="p-times">
   <div class="card"><div class="between"><h2 id="tt"></h2><div class="row"><button id="tp" type="button">السابق</button><button id="tn" type="button">30 يوم بعدها</button></div></div>
@@ -50,7 +54,11 @@
   <div class="card ndg" hidden></div>
   <div class="card" id="focus"></div>
 <div class="slot"></div>
-  <div class="card"><h2>خطة المذاكرة</h2><div id="l-u"></div><div class="row gap"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button></div></div>
+  <div class="card"><h2>جدول الجامعة اليوم</h2><p class="nxt" id="nx-u"></p><div id="l-u"></div><div class="row gap"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button></div></div>
+  <div class="card"><h2>كيف أذاكر الفقرة؟</h2><p>اقرأ فقرة وحدة بس، وقرر نوعها قبل ما تكمل:</p>
+    <div class="say"><b>حفظ</b><span class="mute">تعاريف، أرقام، أسماء، ترتيب خطوات. غطّها واكتبها من ذاكرتك 3 مرات.</span></div>
+    <div class="say"><b>فهم</b><span class="mute">أسباب، فروق، علاقات. اشرحها بكلامك وجب لها مثال من عندك.</span></div>
+    <div class="say"><b>عبور</b><span class="mute">مقدمات وكلام مكرر. اقرأها مرة وحدة وامشِ.</span></div></div>
 </div>
 <div class="pane" id="p-exams">
   <div class="card"><h2>الاختبارات القريبة</h2><p class="mute">الاختبار ينحذف بعد ما يفوت تاريخه أو تضغط «خلصت». واللي بدون تاريخ يبقى هنا لين تحدده.</p><div id="exNow"></div></div>
@@ -143,6 +151,7 @@
   <div class="card"><h2>المهام المتكررة</h2><div id="recs"></div><button id="addr" type="button">إضافة محاضرة أو مهمة أسبوعية</button><div id="offs"></div></div>
   <div class="card"><h2>دفتر الأفكار والطلبات</h2><p class="mute">اكتب الفكرة هنا أول، ولا تبدأ فيها إلا إذا عدّت الأسئلة الثلاثة.</p>
     <form class="inl" id="if"><input id="ix" aria-label="الفكرة أو الطلب" placeholder="الفكرة أو الطلب" required><button class="pri" type="submit">إضافة</button></form><div id="ideas"></div></div>
+  <div class="card" id="upc"><h2>تحديث التطبيق</h2><p class="mute" id="upv"></p><button id="upb" type="button">حدّث الآن</button></div>
   <div class="card"><h2>نسخة احتياطية</h2><p class="mute">بياناتك محفوظة في جهازك فقط. خذ نسخة كل فترة، وتقدر تلصق هنا نسخة من الصفحة القديمة.</p>
     <div class="row gap"><button id="fx" type="button">حفظ ملف</button><button id="fi" type="button">فتح ملف</button><button id="cp" type="button">نسخ كنص</button></div>
     <input type="file" id="ff" accept=".json,application/json,text/plain" aria-label="ملف النسخة الاحتياطية" hidden>
@@ -168,6 +177,16 @@
   <button data-v="more" type="button"><svg><use href="#i-set"/></svg>المزيد</button>
 </nav>
 
+<dialog id="ses"><div class="between"><h2 id="e-h"></h2><button class="del" id="e-x" type="button" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button></div>
+  <div class="etime"><strong id="e-c"></strong><button class="pri" id="e-go" type="button"></button></div>
+  <label id="e-vl">عنوان المقطع<input id="e-v"></label>
+  <div id="e-st"></div>
+  <div id="e-par"><h3>صنّف الفقرات</h3><p class="mute">اقرأ فقرة وحدة، واكتبها باختصار، ثم اختر نوعها.</p><textarea id="e-px" rows="2" aria-label="الفقرة"></textarea>
+    <div class="three gap"><button type="button" data-pk="حفظ">حفظ</button><button type="button" data-pk="فهم">فهم</button><button type="button" data-pk="عبور">عبور</button></div><div id="e-pl"></div></div>
+  <label>ملخصي من ذاكرتي<textarea id="e-s" rows="4"></textarea></label>
+  <div class="row gap"><button class="pri" id="e-cp" type="button">انسخ الطلب لـ Claude</button><a href="https://claude.ai/new" target="_blank" rel="noopener">افتح Claude</a></div>
+  <label class="gap" style="display:block">نتيجتي من 100<input id="e-q" type="number" inputmode="numeric" min="0" max="100"></label>
+  <div id="e-r"></div></dialog>
 <dialog id="sheet"><form id="sf" method="dialog">
   <h2 id="sh"></h2>
   <div id="s-own"><label>المهمة<input id="s-x"></label><label>الوقت<input id="s-t" type="time"></label><label>ملاحظة<input id="s-n"></label>

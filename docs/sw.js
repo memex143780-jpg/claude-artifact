@@ -1,5 +1,5 @@
 // يخزّن كل ملفات التطبيق ليعمل بدون إنترنت. بعد أي تعديل في docs شغّل: node tools/sw-version.js
-const VERSION = '784b02206cb2';
+const VERSION = '27e840d4f144';
 const PREFIX = 'talab-ilm-', CACHE = PREFIX+VERSION;
 const FILES = ['./','index.html','app.css','core.js','hilm.js','app.js','manifest.webmanifest','fonts/ar400.woff2','fonts/ar700.woff2','fonts/la400.woff2','fonts/la700.woff2','icons/book-180.png','icons/book-192.png','icons/book-512.png','icons/book-mask.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f,{cache:'reload'})))).then(() => self.skipWaiting())));
