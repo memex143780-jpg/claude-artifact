@@ -39,7 +39,22 @@ const hijN = F('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'
 const hijri = ds => hijF(dparse(addD(ds,S.hj)));
 const hijMD = ds => { const p = hijN(dparse(addD(ds,S.hj))).match(/\d+/g) || [0,0]; return {m:+p[0], d:+p[1]}; };
 
-const DEF = () => ({ v:2,
+// مواعيد البوتنلمه المعلنة (يناير 2027): المادة، التاريخ، الوقت
+const BUT = [['c3','2027-01-04','17:00'],['c4','2027-01-06','14:00']];
+// خطة المذاكرة يوم بيوم: الجلسة، المادة، الموضوع. جلسة المادة تختفي إذا انحذف اختبارها
+const STUDY = {
+  '2026-12-27':[['s5','c3','اجمع الملازم والأسئلة القديمة'],['s6','c3','اكتب قائمة المواضيع واقرأ أول موضوع']],
+  '2026-12-28':[['s1','c3','الشخصية والإدراك (kişilik, algı)'],['s2','c3','ملخص صفحة + 10 أسئلة'],['s4','c4','المقدمة والتراخيص (SHY-22)'],['s6','c3','بطاقات المصطلحات']],
+  '2026-12-29':[['s1','c3','التعلم والاتجاهات (öğrenme, tutum)'],['s2','c3','ملخص صفحة + 10 أسئلة'],['s4','c4','خدمات الركاب: check-in, boarding'],['s6','c4','بطاقات المصطلحات']],
+  '2026-12-30':[['s1','c3','الدافعية (motivasyon)'],['s2','c3','ملخص صفحة + 10 أسئلة'],['s4','c4','الأمتعة والشحن: bagaj, kargo'],['s6','c3','بطاقات المصطلحات']],
+  '2026-12-31':[['s1','c3','الجماعات والقيادة (grup, liderlik)'],['s2','c3','ملخص صفحة + 10 أسئلة'],['s4','c4','الساحة: ramp, apron, GSE, FOD'],['s6','c4','بطاقات المصطلحات']],
+  '2027-01-01':[['s1','c3','الاتصال والثقافة (iletişim, kültür)'],['s2','c3','20 سؤال على كل اللي فات'],['s4','c4','توازن الحمولة: yük kontrolü, loadsheet']],
+  '2027-01-02':[['s1','c3','اختبار كامل بوقت وبدون كتاب'],['s2','c3','راجع أغلاطك بس'],['s4','c4','20 سؤال + أغلاطك']],
+  '2027-01-03':[['s1','c3','مراجعة كل الملخصات'],['s2','c3','اختبار كامل ثاني بوقت'],['s4','c3','أغلاطك + المصطلحات'],['s6','c3','بطاقات خفيفة ثم نوم بدري']],
+  '2027-01-04':[['s2','c3','20 سؤال خفيفة، وبعدها ارتح']],
+  '2027-01-05':[['s1','c4','مراجعة كل الملخصات'],['s2','c4','اختبار كامل بوقت وبدون كتاب'],['s4','c4','راجع أغلاطك بس'],['s6','c4','بطاقات خفيفة ثم نوم بدري']]
+};
+const DEF = () => ({ v:2, mig:1,
   courses:[
     {id:'c1',term:'fall',name:'MAT127 Matematik',ak:6,g:''},{id:'c2',term:'fall',name:'HYM101 Sivil Havacılığa Giriş',ak:7,g:''},
     {id:'c3',term:'fall',name:'HYM105 Davranış Bilimlerine Giriş',ak:4,g:''},{id:'c4',term:'fall',name:'HYM103 Yer Hizmetleri',ak:4,g:''},
@@ -51,8 +66,7 @@ const DEF = () => ({ v:2,
   exams:[
     {id:'e1',c:'c7',ty:'Final',d:'2026-12-26',t:'12:00',n:'أونلاين'},
     {id:'e2',c:'c6',ty:'Final',d:'2026-12-26',t:'13:00',n:'أونلاين'},
-    {id:'e3',c:'c3',ty:'Bütünleme',d:'',t:'',n:''},
-    {id:'e4',c:'c4',ty:'Bütünleme',d:'',t:'',n:'تست، نفس المواضيع'}],
+    ...BUT.map(([c,d,t],i) => ({id:'e'+(i+3),c,ty:'Bütünleme',d,t,n:''}))],
   checks:{}, hide:{}, extra:{}, notes:{}, ideas:[], sp:'2027-02-15', em:'auto',
   rec:[], ov:{}, hist:{}, foc:{}, adj:[0,0,0,0,0,0], hj:0, th:'auto', hd:false, tw:45, tb:15, timer:null,
   nt:{p:0,t:'key',e:'on'}, hilm:[], fam:{}
@@ -64,6 +78,9 @@ function normalize(o){
   const R = {};
   for (const k in D){ const a = D[k], b = o[k];
     R[k] = b === undefined || b === null ? a : Array.isArray(a) ? (Array.isArray(b) ? b : a) : a !== null && typeof a === 'object' ? (isO(b) ? b : a) : (a === null || typeof a === typeof b) ? b : a; }
+  R.mig = 1; // مرة وحدة: مواعيد البوتنلمه للنسخ القديمة، بدون لمس تاريخ كتبه المستخدم
+  if (!(o.mig >= 1)){ R.exams = R.exams.slice(); BUT.forEach(([c,d,t]) => { if (!R.courses.some(x => x && x.id === c)) return; const i = R.exams.findIndex(e => e && e.c === c && e.ty === 'Bütünleme');
+    if (i < 0) R.exams.push({id:'but-'+c,c,ty:'Bütünleme',d,t,n:''}); else if (!R.exams[i].d) R.exams[i] = {...R.exams[i],d,t}; }); }
   R.v = 2; R.nt = Object.assign(D.nt, R.nt);
   R.courses = R.courses.filter(isO).map(c => ({...c, id:String(c.id), name:String(c.name||''), ak:Number(c.ak)||0, g:c.g||''}));
   R.exams = R.exams.filter(isO).map(e => ({...e, id:String(e.id), d:/^\d{4}-\d\d-\d\d$/.test(e.d)?e.d:'', t:/^\d\d:\d\d/.test(e.t)?e.t.slice(0,5):''}));
@@ -140,18 +157,23 @@ function plan(ds){
   add('rv', Math.max(1300, I+60+late), 'الصح والغلط + قراءة الأهداف');
   add('wt', Math.max(1320, I+75+late), 'الوتر + أذكار النوم + آية الكرسي');
   add('sl', Math.max(1350, I+90+late), 'النوم', 'عشان الفجر والإشراق');
+  if (S.exams.some(e => e.d === addD(ds,1))) L.splice(L.findIndex(x => x.id==='mf'),1); // ليلة الاختبار للمذاكرة
   if (wd === 0) add('hq', D+50, 'اللقاء الأسبوعي — حلقة رجال الفجر');
   const sp = S.courses.filter(c => c.term==='spring').sort((x,y) => y.ak-x.ak), pick = (k,z) => sp.length ? short(sp[mod(idx+k,sp.length)].name) : z;
   if (ph.k === 'exam'){
     ph.todays.slice().sort((a,b) => (a.t||'').localeCompare(b.t||'')).forEach((e,i) => {
       const em = e.t ? toM(e.t) : 720, nm = short(course(e.c).name);
       add('rv'+e.id, Math.min(540+i*90, em-60), `مراجعة أخيرة: ${nm}`, i===0 ? 'لو عندك جلسة مع صاحبك، خلّها هنا بأجندة ووقت نهاية' : '','مذاكرة');
-      add('pp'+e.id, em-25, `تجهيز لاختبار ${nm}: شحن + إنترنت + وضوء + فتح النظام`);
+      if (/أونلاين|online/i.test(e.n||'')) add('pp'+e.id, em-25, `تجهيز لاختبار ${nm}: شحن + إنترنت + وضوء + فتح النظام`);
+      else add('pp'+e.id, em-45, `كن في الجامعة لاختبار ${nm}`, 'هوية + أقلام + وضوء. القاعة تنعلن قبله بنص ساعة، والجوال ما يدخل معك');
       add('ex'+e.id, em, `اختبار ${nm} (${e.ty})`, (e.t ? '' : 'الوقت غير محدد. ')+(e.n || 'اقرأ السؤال مرتين'), 'اختبار');
       const zr = L.find(x => x.id==='zr');
       if (em <= D && em+60 > D){ if (wd === 5) zr.n = 'انتبه: وقتها يتعارض مع الاختبار — رتّبها من الحين'; else { zr.m = em+55; zr.n = 'بعد الاختبار — وقتها ممتد للعصر'; } }
+      const mg = L.find(x => x.id==='mg');
+      if (em <= M && em+60 > M){ mg.m = em+65; mg.n = 'صلّها فور ما تطلع من الاختبار — وقتها ينتهي بدخول العشاء'; }
     });
-    add('rs', A+30, 'راحة — تستاهل');
+    const end = Math.max(...ph.todays.map(e => e.t ? toM(e.t) : 720));
+    add('rs', Math.max(A+30, end+100), 'راحة — تستاهل');
   } else if (ph.k === 'study'){
     const u = ph.up, tm = u.find(e => e.d === addD(ds,1)), na = short(course((tm||u[mod(idx,u.length)]).c).name), nb = short(course((tm||u[mod(idx+1,u.length)]).c).name);
     add('s1', 540, `جلسة 1 (ضفدع): ${na} — فهم`, 'اكتب هدف الجلسة قبل ما تبدأ · 45 د + 15 راحة','مذاكرة');
@@ -173,6 +195,10 @@ function plan(ds){
     add('p2', we ? A+60 : D+60, `مذاكرة: ${pick(1,'مادة')}`, '','دراسة');
     add('p3', M+(ram?45:25), 'مراجعة سريعة لدروس اليوم + تلخيص صفحة', '','دراسة');
   }
+  const st = (STUDY[ds]||[]).filter(([,c]) => S.exams.some(e => e.c === c && e.d >= ds));
+  if (st.length){ const at = {s1:540,s2:600,s3:660,s4:we ? A+60 : D+60,s5:we ? A+105 : D+120,s6:M+25};
+    for (let i = L.length; i--;) if (/^s[1-6]$/.test(L[i].id)) L.splice(i,1);
+    st.forEach(([id,c,x]) => add(id, at[id], `${short(course(c).name)}: ${x}`, '45 د + 15 راحة. قدّم مواضيع ملزمتك لو اختلفت','مذاكرة')); }
   // مسار إشراق بعد العشاء، إلا ليلة الاختبار. في رمضان والصيف (العشاء متأخر) بعد العصر
   if (!S.exams.some(e => e.d === addD(ds,1))) add('shr', ram || I > 1260 ? A+60 : I+60, 'مسار إشراق: مقرر اليوم', 'ابدأ بعشر دقايق بس، والباقي يجي','مسار');
   L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; if (o && o.c) x.c = o.c; });
