@@ -90,7 +90,7 @@ const examMode = ph => S.em === 'on' || (S.em !== 'off' && (ph.k === 'exam' || p
 
 // القسم: f إيمان، u جامعة، l يومي
 const FAITH = new Set(['sh','w0','az','fj','rf','ish','hf','eid','dh','kf','zr','du','w1','as','am','w2','if','mg','w3','is','w4','tr','wt','hq','v2']);
-const catOf = x => FAITH.has(x.id) ? 'f' : ['مذاكرة','دراسة','اختبار'].includes(x.tag) || x.id === 'v1' || x.id === 'es' || x.id.startsWith('pp') ? 'u' : 'l';
+const catOf = x => FAITH.has(x.id) ? 'f' : ['مذاكرة','دراسة','اختبار','مسار'].includes(x.tag) || x.id === 'v1' || x.id === 'es' || x.id.startsWith('pp') ? 'u' : 'l';
 // تجميع برنامج الإيمان حول الصلوات
 function faithBlocks(ds, items){
   const [F,,D,A,M,I] = times(ds).t, fri = dparse(ds).getDay() === 5;
@@ -133,7 +133,7 @@ function plan(ds){
   add('w3', M+15, `ورد التلاوة: ${W} ص`);
   add('is', I, 'صلاة العشاء', 'ركعتان بعدها + أذكار','فرض');
   add('w4', I+10, `ورد التلاوة: ${W} ص`);
-  const late = ram ? 70 : 0;
+  const late = ram ? 70 : 0, we = wd === 0 || wd === 6; // السبت والأحد مشغول بعد الظهر
   if (ram) add('tr', I+15, 'صلاة التراويح', 'مع الإمام حتى ينصرف','رمضان');
   add('hm', I+20+late, 'ارجع البيت مباشرة — لا لفّ', 'هنا كان يضيع الوقت');
   add('mf', I+30+late, 'مالية حملة رجال الفجر + المكالمات (25 د)', 'اكتب قبلها: مين أكلّم؟ وش أبي منه؟');
@@ -157,8 +157,8 @@ function plan(ds){
     add('s1', 540, `جلسة 1 (ضفدع): ${na} — فهم`, 'اكتب هدف الجلسة قبل ما تبدأ · 45 د + 15 راحة','مذاكرة');
     add('s2', 600, `جلسة 2: ${na} — تلخيص صفحة واحدة`, '','مذاكرة');
     add('s3', 660, `جلسة 3: ${na} — أسئلة تست مع Claude`, '','مذاكرة');
-    add('s4', D+60, `جلسة 4: ${nb}`, '','مذاكرة');
-    add('s5', D+120, 'جلسة 5: مراجعة بدون كتاب', 'اكتب كل اللي تتذكره','مذاكرة');
+    add('s4', we ? A+60 : D+60, `جلسة 4: ${nb}`, '','مذاكرة');
+    add('s5', we ? A+105 : D+120, 'جلسة 5: مراجعة بدون كتاب', 'اكتب كل اللي تتذكره','مذاكرة');
     add('wk', A+30, 'مشي 30 د / أهل / راحة');
     add('s6', M+(ram?45:25), `جلسة 6: بطاقات استذكار ${na}`, '','مذاكرة');
     if (tm) add('es', I+25+late, 'بكرة اختبار: جهّز أغراضك ونم بدري');
@@ -170,16 +170,36 @@ function plan(ds){
     add('v5', M+(ram?45:25), 'قراءة كتاب 30 د');
   } else {
     add('p1', 540, `محاضرات / مذاكرة: ${pick(0,'مادة')}`, S.rec.length ? '' : 'أضف جدول محاضراتك من: المزيد ← المهام المتكررة','دراسة');
-    add('p2', D+60, `مذاكرة: ${pick(1,'مادة')}`, '','دراسة');
+    add('p2', we ? A+60 : D+60, `مذاكرة: ${pick(1,'مادة')}`, '','دراسة');
     add('p3', M+(ram?45:25), 'مراجعة سريعة لدروس اليوم + تلخيص صفحة', '','دراسة');
   }
-  L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; });
+  // مسار شراك بعد العشاء، إلا ليلة الاختبار. في رمضان والصيف (العشاء متأخر) بعد العصر
+  if (!S.exams.some(e => e.d === addD(ds,1))) add('shr', ram || I > 1260 ? A+60 : I+60, 'مسار شراك: مقرر اليوم', 'ابدأ بعشر دقايق بس، والباقي يجي','مسار');
+  L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; if (o && o.c) x.c = o.c; });
   const on = L.filter(x => !(S.ov[x.id]||{}).off);
   (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,c:e.c||'l'}));
   S.rec.filter(r => r.days.includes(wd) && (!r.from || ds >= r.from)).forEach(r => on.push({id:r.id,m:toM(r.t),x:r.x,n:r.n||'',tag:'أسبوعي',own:2,c:r.c||'u'}));
   on.forEach(x => x.c = x.c || catOf(x));
   const hid = S.hide[ds] || [], items = on.filter(x => !hid.includes(x.id)).sort((a,b) => a.m-b.m);
   return {ph, ex, ram, items, hidden:on.length-items.length};
+}
+
+// العتاب: على الوقت الضايع، مو على الشخص. يشتد كل ما تأخر اليوم، ويسكت لما تبدأ
+const NUDGE = [
+  ['الصباح يمشي','الصبح أبرك وقت في يومك. لا تعطيه للجوال والسوالف. افتح الكتاب الحين.'],
+  ['صلّيت الظهر وما فتحت شيء','نص اليوم راح. كل يوم تقول «ببدأ»، واليوم وش الفرق؟ لا تقول ببدأ. ابدأ.'],
+  ['أذّن العصر والكتاب مقفول','يكفي. إلى متى؟ الشباب واللعب ما يطيرون، بس هذا اليوم ما يرجع. أنت اللي قلت تبي تضبط نفسك، فأثبتها بعشر دقايق.'],
+  ['غربت الشمس وما بدأت','هذا اليوم انكتب، والباقي منه قليل. لا تكمله تأجيل. جلسة وحدة قبل العشاء تفرق عن صفر.'],
+  ['آخر فرصة اليوم','بتنام وأنت تقول «بكرة»؟ قلتها أمس. عشر دقايق الحين، ونم وأنت بادي مو مأجّل.']];
+function nudge(ds, items, ch, m){
+  const u = items.filter(x => x.c === 'u'); if (!u.length) return null;
+  const n = u.filter(x => ch[x.id]).length, late = u.filter(x => x.m+30 < m && !ch[x.id]).length, {t} = times(ds);
+  if (n === u.length) return {k:'ok',h:'خلصت كل اللي عليك',b:'هذا أنت لما تضبط نفسك. احمد الله وارتح، تستاهل.'};
+  if (n && late) return {k:'mid',h:`بدأت، بس عليك ${late} متأخرة`,b:'البداية أصعب شيء وعدّيتها. لا توقف هنا، خذ اللي بعدها.'};
+  if (n) return {k:'ok',h:'ماشي صح',b:'كمّل بنفس الهدوء. القليل الدائم أحسن من الكثير المنقطع.'};
+  if (!late) return null;
+  const i = m >= t[5] ? 4 : m >= t[4] ? 3 : m >= t[3] ? 2 : m >= t[2] ? 1 : 0;
+  return {k:'bad',h:NUDGE[i][0],b:NUDGE[i][1]};
 }
 
 // قائمة التنبيهات لـ 30 يوم قدّام. s=1 صامت (للودجت فقط)
@@ -192,7 +212,7 @@ function alarms(now = Date.now(), n = 30){
       push(ds,t[j],'p',nm,'حان وقت صلاة '+nm,P === 0 ? 0 : 1);
       if (P > 0) push(ds,t[j]-P,'q','صلاة '+nm+' بعد '+P+' دقيقة',fmt(t[j])); });
     if (S.nt.t !== 'off') pl.items.forEach(x => { if (ch[x.id] || FARD.includes(x.id) || x.tag === 'اختبار') return;
-      if (S.nt.t === 'all' || x.own || ['مذاكرة','دراسة'].includes(x.tag) || x.id === 'sl') push(ds,x.m,'t',x.x,x.n); });
+      if (S.nt.t === 'all' || x.own || ['مذاكرة','دراسة','مسار'].includes(x.tag) || x.id === 'sl') push(ds,x.m,'t',x.x,x.n); });
   }
   if (S.nt.e === 'on') S.exams.filter(e => e.d).forEach(e => { const nm = short(course(e.c).name)+' ('+e.ty+')';
     push(addD(e.d,-1),1200,'e','بكرة اختبار '+nm,(e.t?'الساعة '+fmt(toM(e.t))+'. ':'')+(e.n||''));
@@ -202,4 +222,4 @@ function alarms(now = Date.now(), n = 30){
   return out.sort((a,b) => a.at-b.at);
 }
 const need = (v,w,t) => w >= 100 ? NaN : Math.max(0,Math.ceil(((t-v*w/100)/(1-w/100))*10-1e-6)/10);
-if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,set:o => S = o,get:() => S};
+if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,set:o => S = o,get:() => S};

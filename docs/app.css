@@ -87,3 +87,5 @@ blockquote{margin:0 0 6px;font-size:21px;line-height:1.8;font-weight:700;color:v
 body.sub #ios,body.sub #askn{display:none}
 #tb30{width:calc(100% + 16px);margin-inline:-8px}thead th{font-size:12.5px;font-weight:700;letter-spacing:-.2px}th:first-child{width:22%;padding-inline-start:6px}
 @media(max-width:380px){thead th{font-size:11.5px}}
+.ndg[data-k=bad]{background:#7d2b1f;border-color:#7d2b1f;color:#fff}.ndg[data-k=bad] h2{color:#ffd9a0}.ndg[data-k=bad] .pri{background:#ffd9a0;border-color:#ffd9a0;color:#4a160d}.ndg[data-k=mid]{border:2px solid var(--gold)}.ndg p{font-size:17px}
+.jr>label{display:block;margin:12px 0 8px}.jr .two{margin-top:12px}.je{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 0}.je>*{display:block}

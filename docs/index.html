@@ -47,6 +47,7 @@
 <section class="view" id="v-uni">
   <div class="seg"><button type="button" data-s="study" class=on>المذاكرة</button><button type="button" data-s="exams">الاختبارات</button><button type="button" data-s="courses">المواد</button><button type="button" data-s="timer">التركيز</button></div>
 <div class="pane on" id="p-study">
+  <div class="card ndg" hidden></div>
   <div class="card" id="focus"></div>
 <div class="slot"></div>
   <div class="card"><h2>خطة المذاكرة</h2><div id="l-u"></div><div class="row gap"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button></div></div>
@@ -82,10 +83,16 @@
 
 <section class="view" id="v-life">
 <div class="slot"></div>
+  <div class="card ndg" hidden></div>
   <div class="card"><div class="between"><h2>يومي</h2><label class="sw"><input type="checkbox" id="hd">إخفاء المنجز</label></div><div id="l-l"></div><div class="row gap"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button></div></div>
-  <div class="card"><h2>الصح والغلط</h2>
-    <div class="two"><label>وش سويت صح اليوم؟<textarea id="ok" rows="3"></textarea></label><label>وش الغلط؟ وكيف أصلحه بكرة؟<textarea id="no" rows="3"></textarea></label></div>
-  </div>
+  <div class="card jr"><h2>يومياتي</h2><p class="mute" id="jd"></p>
+    <label>وش سويت اليوم؟<textarea id="did" rows="4" placeholder="راجعت… قرأت… سجلت…"></textarea></label>
+    <button id="fill" type="button">عبّيها من المهام اللي علّمت عليها</button>
+    <label>وش ضيّع وقتي؟<textarea id="lost" rows="2"></textarea></label>
+    <div class="two"><label>الصح اليوم<textarea id="ok" rows="3"></textarea></label><label>الغلط، وكيف أصلحه بكرة<textarea id="no" rows="3"></textarea></label></div>
+    <label>اكتب براحتك<textarea id="wr" rows="4" placeholder="وش صار؟ وش حسّيت؟"></textarea></label>
+    <p class="mute">ينحفظ لحاله وأنت تكتب، ويبقى في جهازك فقط.</p></div>
+  <div class="card"><h2>أيام كتبت فيها</h2><div id="jl"></div></div>
   <div class="card"><h2>إنجازك</h2><div class="kpi" id="kp"></div></div>
   <div class="card"><h2>آخر 14 يوم</h2><div id="days"></div></div>
 </section>
@@ -167,7 +174,7 @@
     <label>القسم<select id="s-k"><option value="f">الإيمان</option><option value="u">الجامعة</option><option value="l">يومي</option></select></label>
     <label>التكرار<select id="s-r"><option value="once">هذا اليوم فقط</option><option value="week">كل أسبوع</option></select></label>
     <div id="s-days" class="wd"></div></div>
-  <div id="s-sys"><p class="mute" id="s-d"></p><label>قدّم أو أخّر الوقت (دقائق)<input id="s-m" type="number" inputmode="numeric" min="-240" max="240"></label></div>
+  <div id="s-sys"><p class="mute" id="s-d"></p><label>القسم<select id="s-sc"><option value="f">الإيمان</option><option value="u">الجامعة</option><option value="l">يومي</option></select></label><label>قدّم أو أخّر الوقت (دقائق)<input id="s-m" type="number" inputmode="numeric" min="-240" max="240"></label></div>
   <p class="err" id="s-e" role="alert"></p>
   <div class="row gap"><button class="pri" type="submit">حفظ</button><button id="s-c" type="button">إلغاء</button><button class="danger" id="s-del" type="button"></button></div>
 </form></dialog>

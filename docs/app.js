@@ -41,6 +41,11 @@ function renderHeader(){
     PN.map((n,i) => { const [x,y] = pos(t[i]), below = i === 0 || i === 1 || i >= 4; return `<circle cx="${x}" cy="${y}" r="${i === p.k ? 5 : 3.5}" fill="${i === p.k ? '#ecc986' : '#fff'}"/><text x="${i === 1 ? x-14 : i === 4 ? x+14 : x}" y="${below ? 106 : y-9}" text-anchor="middle" font-size="13" fill="${i === p.k ? '#ecc986' : '#d5e6dd'}">${n}</text>`; }).join('')+
     `<circle cx="${sx}" cy="${sy}" r="${day ? 17 : 11}" fill="#ecc986" opacity=".22"/><circle cx="${sx}" cy="${sy}" r="${day ? 10 : 6}" fill="${day ? '#ecc986' : '#f4f1e4'}"/>`;
 }
+const JF = ['did','lost','ok','no','wr'];
+function renderJournal(){
+  const l = Object.keys(S.notes).filter(x => JF.some(k => (S.notes[x][k]||'').trim())).sort().reverse().slice(0,60);
+  $('jl').innerHTML = l.map(x => { const n = S.notes[x], f = JF.map(k => (n[k]||'').trim()).find(Boolean); return `<button class="je" type="button" data-j="${esc(x)}"><b>${DAYS[dparse(x).getDay()]} ${esc(greg(dparse(x)))}</b><span class="mute">${esc(f.length > 90 ? f.slice(0,90)+'…' : f)}</span></button>`; }).join('') || '<p class="mute">أول ما تكتب يطلع يومك هنا.</p>';
+}
 function renderToday(){
   const ds = cur, d = dparse(ds), P = plan(ds), ch = S.checks[ds] || {}, isT = ds === today(), tt = times(ds), nk = isT ? nextPrayer().k : -1;
   $('dname').textContent = DAYS[d.getDay()]+(isT ? ' (اليوم)' : '');
@@ -61,7 +66,10 @@ function renderToday(){
   document.querySelectorAll('.unhide').forEach(b => b.hidden = !P.hidden);
   const up = upcoming(today()), nx = up[0], dd = nx && nx.d ? diffD(nx.d,today()) : null;
   $('focus').innerHTML = '<h2>وش المهم الحين؟</h2>'+(nx ? `<p>أقرب اختبار: <b>${esc(short(course(nx.c).name))}</b> (${esc(nx.ty)}) — <span class="cdn">${left(dd)}${nx.t && dd !== null ? ' الساعة '+fmt(toM(nx.t)) : ''}</span></p><p class="mute">الاختبارات الباقية: ${up.length}. ركّز على الأقرب، والباقي له وقته.</p>` : '<p>ما فيه اختبارات باقية. ركّز على الحفظ وتحضير الربيع.</p>');
-  const nt = S.notes[ds] || {}; for (const k of ['ok','no']) if (document.activeElement !== $(k)) $(k).value = nt[k] || '';
+  const nt = S.notes[ds] || {}; for (const k of JF) if (document.activeElement !== $(k)) $(k).value = nt[k] || '';
+  $('jd').textContent = DAYS[d.getDay()]+' '+greg(d); renderJournal();
+  const T0 = today(), g = nudge(T0,(isT ? P : plan(T0)).items,S.checks[T0]||{},nowMin());
+  document.querySelectorAll('.ndg').forEach(e => { e.hidden = !g || !isT; e.dataset.k = g ? g.k : ''; e.innerHTML = g ? `<h2>${g.h}</h2><p>${g.b}</p>${g.k === 'ok' || S.timer ? '' : '<button class="pri" type="button" data-ten>ابدأ 10 دقايق الحين</button>'}` : ''; });
   $('askn').hidden = !N || N.notifGranted();
 }
 function renderTimes(){
@@ -171,7 +179,11 @@ const listonclick = e => { const h = e.target.closest('[data-h]'), b = e.target.
   change('انحذفت من هذا اليوم',() => { const ex = S.extra[cur]; if (ex && ex.some(x => x.id === id)) S.extra[cur] = ex.filter(x => x.id !== id); else (S.hide[cur] = S.hide[cur] || []).push(id); if (S.hist[cur]) snap(cur); }); };
 ['l-f','l-u','l-l'].forEach(i => { $(i).onchange = listonchange; $(i).onclick = listonclick; });
 document.querySelectorAll('.unhide').forEach(b => b.onclick = () => { delete S.hide[cur]; save(); renderToday(); });
-['ok','no'].forEach(k => $(k).oninput = () => { (S.notes[cur] = S.notes[cur] || {})[k] = $(k).value; save(); });
+JF.forEach(k => $(k).oninput = () => { (S.notes[cur] = S.notes[cur] || {})[k] = $(k).value; save(); renderJournal(); });
+$('jl').onclick = e => { const b = e.target.closest('[data-j]'); if (b){ cur = b.dataset.j; renderToday(); document.querySelector('.jr').scrollIntoView(); } };
+$('fill').onclick = () => { const c = S.checks[cur]||{}, old = $('did').value.trim(), add = plan(cur).items.filter(x => c[x.id] && !old.includes(x.x)).map(x => '• '+x.x);
+  if (!add.length) return toast(old ? 'كل المهام المنجزة مكتوبة.' : 'ما علّمت على أي مهمة في هذا اليوم.'); change('انضافت مهامك المنجزة',() => (S.notes[cur] = S.notes[cur] || {}).did = [old,...add].filter(Boolean).join('\n')); };
+document.querySelectorAll('.ndg').forEach(e => e.onclick = v => { if (!v.target.closest('[data-ten]')) return; brk = false; S.timer = {k:'w',len:10,end:Date.now()+600000}; save(); go('uni'); document.querySelector('[data-s=timer]').click(); renderTimer(); });
 
 // نافذة المهمة
 let ed = null;
@@ -183,12 +195,12 @@ function openSheet(id, week){
   ed = {id,own,rec:!!r,it}; $('s-e').textContent = ''; $('s-own').hidden = !own; $('s-sys').hidden = own;
   $('sh').textContent = !id ? 'مهمة جديدة' : own ? 'تعديل المهمة' : it.x;
   if (own){ $('s-x').value = src.x||''; $('s-t').value = src.t||''; $('s-n').value = src.n||''; $('s-k').value = src.c || (r ? 'u' : id ? 'l' : week || tab === 'uni' ? 'u' : tab === 'faith' ? 'f' : 'l'); $('s-r').value = r || week ? 'week' : 'once'; dayBox().forEach(b => b.checked = r ? r.days.includes(+b.value) : +b.value === dparse(cur).getDay()); $('s-days').hidden = $('s-r').value !== 'week'; }
-  else { const fix = it.tag === 'فرض' || it.tag === 'اختبار' || /^(rv|pp)e/.test(it.id); ed.fix = fix; $('s-d').textContent = it.tag === 'فرض' ? 'وقت الصلاة ينضبط من: المزيد ← ضبط أوقات الصلاة.' : fix ? 'مرتبطة بموعد الاختبار — عدّلها من تبويب الاختبارات.' : 'التعديل ينطبق على كل الأيام.'; $('s-m').parentNode.hidden = fix; $('s-m').value = (S.ov[id]||{}).dm||0; }
+  else { const fix = it.tag === 'فرض' || it.tag === 'اختبار' || /^(rv|pp)e/.test(it.id); ed.fix = fix; $('s-d').textContent = it.tag === 'فرض' ? 'وقت الصلاة ينضبط من: المزيد ← ضبط أوقات الصلاة.' : fix ? 'مرتبطة بموعد الاختبار — عدّلها من تبويب الاختبارات.' : 'التعديل ينطبق على كل الأيام.'; $('s-m').parentNode.hidden = fix; $('s-m').value = (S.ov[id]||{}).dm||0; $('s-sc').parentNode.hidden = fix; $('s-sc').value = it.c; }
   $('s-del').hidden = !id || ed.fix; $('s-del').textContent = own ? 'حذف' : 'أوقفها نهائياً'; $('sheet').showModal();
 }
 document.querySelectorAll('.addb').forEach(b => b.onclick = () => openSheet()); $('addr').onclick = () => openSheet(null,true); $('s-c').onclick = () => $('sheet').close(); $('s-r').onchange = () => $('s-days').hidden = $('s-r').value !== 'week';
 $('sf').onsubmit = e => { e.preventDefault(); if (ed.fix) return $('sheet').close();
-  if (!ed.own){ const dm = Math.max(-240,Math.min(240,Math.round(Number($('s-m').value)||0))); $('sheet').close(); return change('تم الحفظ',() => { if (dm) S.ov[ed.id] = {dm}; else delete S.ov[ed.id]; }); }
+  if (!ed.own){ const dm = Math.max(-240,Math.min(240,Math.round(Number($('s-m').value)||0))); const c = $('s-sc').value, o = {}; if (dm) o.dm = dm; if (c !== catOf({id:ed.it.id,tag:ed.it.tag})) o.c = c; $('sheet').close(); return change('تم الحفظ',() => { if (Object.keys(o).length) S.ov[ed.id] = o; else delete S.ov[ed.id]; }); }
   const x = $('s-x').value.trim(), t = $('s-t').value, n = $('s-n').value.trim(), days = dayBox().filter(b => b.checked).map(b => +b.value), wk = $('s-r').value === 'week';
   if (!x || !t || (wk && !days.length)) return $('s-e').textContent = !x ? 'اكتب المهمة' : !t ? 'حدد الوقت' : 'اختر يوم واحد على الأقل';
   $('sheet').close(); change(ed.id ? 'تم التعديل' : 'انضافت المهمة',() => { const c = $('s-k').value, old = S.rec.find(r => r.id === ed.id), id = ed.id || uid('x');
