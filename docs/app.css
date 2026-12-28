@@ -94,3 +94,4 @@ body.sub #ios,body.sub #askn{display:none}
 .etime{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:8px 14px;margin-bottom:12px}.etime strong{font-size:36px;color:var(--gt);direction:ltr;font-variant-numeric:tabular-nums}
 .stp{display:flex!important;gap:10px;align-items:center;color:var(--ink);font-size:16px;padding:4px 0}h3{font-size:17px;margin:14px 0 4px;color:var(--gt)}#ses a{color:var(--gt);padding:10px}#e-s{min-height:110px}
 #must{border:2px solid var(--gold)}#must[data-k=ok]{border-width:1px}.mr{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.mx{flex:1;min-width:0;text-align:start;border:0;background:none;padding:0;font-weight:700}.mx small{display:block;font-weight:400;color:var(--mute)}
+.abtn{display:inline-block;background:var(--g);color:#fff;border-radius:12px;padding:11px 16px;font-weight:700;text-decoration:none}

@@ -286,6 +286,7 @@ async function webExport(name, text){
 $('ff').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) try { window.appImport(await f.text()); } catch(x){ toast('ما قدرت أقرأ الملف.'); } };
 $('fx').onclick = () => (N ? N.exportFile.bind(N) : webExport)('jadwal-'+today()+'.json',JSON.stringify(S)); $('fi').onclick = () => N ? N.importFile() : $('ff').click();
 $('cp').onclick = async () => { const s = JSON.stringify(S); $('io').value = s; try { if (N) N.copy(s); else await navigator.clipboard.writeText(s); toast('انتسخت. الصقها في الملاحظات.'); } catch(e){ $('io').select(); toast('النص في الخانة — انسخه يدوياً.'); } };
+$('calc').onclick = async () => { const u = 'https://memex143780-jpg.github.io/claude-artifact/docs/calendar.ics'; try { if (N) N.copy(u); else await navigator.clipboard.writeText(u); toast('انتسخ الرابط.'); } catch(e){ prompt('انسخ الرابط:',u); } };
 $('imp').onclick = () => window.appImport($('io').value);
 $('rst').onclick = () => change('رجع الافتراضي',() => S = DEF());
 
