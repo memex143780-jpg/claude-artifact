@@ -132,7 +132,7 @@ function renderStats(){
   $('kp').innerHTML = [[st,'أيام متتالية (50%+)'],[used.length ? Math.round(used.reduce((a,x) => a+pc(x),0)/used.length)+'%' : '–','متوسط الأسبوع'],[fm,'دقيقة تركيز هالأسبوع']].map(([a,b]) => `<div><b>${a}</b>${b}</div>`).join('');
   const hr = (a,p,c) => `<div class="hr"><span>${a}</span><div class="bar"><i style="width:${p}%"></i></div><span>${c}</span></div>`;
   $('days').innerHTML = ds.map(x => hr(x === t ? 'اليوم' : DAYS[dparse(x).getDay()]+' '+Number(x.slice(8)),pc(x),S.hist[x] ? pc(x)+'%' : '–')).join('');
-  $('hab').innerHTML = [['fj','الفجر'],['zr','الظهر / الجمعة'],['as','العصر'],['mg','المغرب'],['is','العشاء'],['w0','ورد الفجر'],['hf','الحفظ'],['ish','الإشراق'],['wt','الوتر']].map(([id,n]) => { const c = ds.filter(x => (S.checks[x]||{})[id]).length; return hr(n,c*100/14,c+'/14'); }).join('');
+  $('hab').innerHTML = [['fj','الفجر'],['zr','الظهر / الجمعة'],['as','العصر'],['mg','المغرب'],['is','العشاء'],['w0','ورد الفجر'],['hf','الحفظ'],['mq','المقرأة'],['shr','مسار إشراق'],['wt','الوتر']].map(([id,n]) => { const c = ds.filter(x => { const c = S.checks[x]||{}; return c[id] || (id === 'mq' && c.ish); }).length; return hr(n,c*100/14,c+'/14'); }).join('');
 }
 function renderTimer(){
   const T = S.timer, now = Date.now(); if (document.activeElement !== $('tw')) $('tw').value = S.tw; if (document.activeElement !== $('tb')) $('tb').value = S.tb;
@@ -191,12 +191,12 @@ document.querySelectorAll('.ndg').forEach(e => e.onclick = v => { if (!v.target.
 
 // جلسة التثبيت
 const sesDone = (ds,id) => Number(((S.ses[ds]||{})[id]||{}).q) >= PASS;
-const STEPS = {u:['حدد هدف: وش بتعرف بعد 45 دقيقة؟','اقرأ فقرة فقرة، وصنّفها تحت','غطِّ الكتاب واكتب «الحفظ» من ذاكرتك','اشرح «الفهم» بكلامك بصوت عالي','اختبر نفسك مع Claude'],
-  v:['اكتب عنوان المقطع','شفه ووقّف كل 10 دقايق واكتب سطر','لخّصه في 5 أسطر بدون ما ترجع له','اختبر نفسك مع Claude','اختر شيء واحد تطبقه الليلة']};
+const STEPS = {u:['حدد هدف: وش بتعرف بعد 45 دقيقة؟','اقرأ فقرة فقرة، وصنّفها تحت','اشرح «الفهم» بصوت عالي كأنك تدرّس أحد','قفّل الكتاب، واكتب «الحفظ» بيدك من ذاكرتك','اسأل نفسك 3 أسئلة، ثم اختبر نفسك مع Claude'],
+  v:['اكتب عنوان المقطع','شفه والدفتر في يدك: وقّف كل 10 دقايق واكتب الفايدة بكلامك','قفّل كل شيء، ولخّصه في 5 أسطر من ذاكرتك','اشرحه بصوت عالي كأنك تدرّس أحد','اختبر نفسك مع Claude','اختر شيء واحد تطبقه الليلة']};
 let sx = null;
 const sd = () => { const d = S.ses[sx.ds] = S.ses[sx.ds] || {}; return d[sx.id] = d[sx.id] || {st:{},par:[],s:'',v:'',q:''}; };
 function openSes(id){ if (!S.timer) brk = false; const x = plan(cur).items.find(i => i.id === id); if (!x) return; const o = sesOf(x), d = (S.ses[cur]||{})[id] || {};
-  sx = {id,ds:cur,k:o.k,len:o.len,x:x.x,m:x.m,c:x.c}; $('e-h').textContent = x.x; $('e-vl').hidden = o.k !== 'v'; $('e-par').hidden = o.k !== 'u'; $('e-v').value = d.v||''; $('e-s').value = d.s||''; $('e-q').value = d.q ?? ''; $('e-px').value = '';
+  sx = {id,ds:cur,k:o.k,len:o.len,x:x.x,m:x.m,c:x.c}; $('e-h').textContent = x.x; $('e-vl').hidden = o.k !== 'v'; $('e-par').hidden = o.k !== 'u'; $('e-v').value = d.v || (x.own ? x.x.replace(/^إعادة تثبيت: /,'') : ''); $('e-s').value = d.s||''; $('e-q').value = d.q ?? ''; $('e-px').value = '';
   drawSes(); renderTimer(); $('ses').showModal(); $('ses').scrollTop = 0; }
 function drawSes(){ const d = (S.ses[sx.ds]||{})[sx.id] || {st:{},par:[]}, q = d.q === '' || d.q === undefined ? null : Number(d.q);
   $('e-st').innerHTML = STEPS[sx.k].map((t,i) => `<label class="stp"><input type="checkbox" data-st="${i}" ${d.st[i] ? 'checked' : ''}>${t}</label>`).join('');
