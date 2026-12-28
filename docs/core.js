@@ -54,6 +54,55 @@ const STUDY = {
   '2027-01-04':[['s2','c3','20 سؤال خفيفة، وبعدها ارتح']],
   '2027-01-05':[['s1','c4','مراجعة كل الملخصات'],['s2','c4','اختبار كامل بوقت وبدون كتاب'],['s4','c4','راجع أغلاطك بس'],['s6','c4','بطاقات خفيفة ثم نوم بدري']]
 };
+// ===== مسار إشراق: خطة الفصل الثاني يوم بيوم. الإنجاز محفوظ في checks[اليوم].shr
+const ISH_START = '2026-10-31';
+const RR = '—|استدراك وراحة|', TT = 'شرعي|التأهيل الفقهي|حسب المذهب المختار';
+const rep = (s,n) => Array(n).fill(s);
+const TD = 'تزكوي|تهذيب الداء والدواء|', MQ = 'تزكوي|سلسلة مراقي العبودية|بث مباشر', KS = 'فكري|كامل الصورة|', DQ = 'شرعي|الدليل إلى القرآن|', AN = 'المنهج الإصلاحي|أنوار الأنبياء|', MF = 'شرعي|مدخل إلى علم الفقه|';
+const ISH_RAW = [
+  // الأسبوع الأول
+  TD+'من ص 1 حتى ص 25', TD+'من ص 26 حتى ص 47', MQ, TD+'من ص 48 حتى ص 78', TD+'من ص 79 حتى ص 101', TD+'من ص 102 حتى ص 124', RR,
+  // الثاني
+  TD+'من ص 125 حتى ص 149', TD+'من ص 150 حتى نهاية الكتاب', MQ, KS+'من ص 1 حتى ص 26', KS+'من ص 1 حتى ص 48', KS+'من ص 49 حتى ص 71', RR,
+  // الثالث
+  KS+'من ص 72 حتى ص 93', KS+'من ص 94 حتى ص 116', MQ, KS+'من ص 117 حتى ص 142', KS+'من ص 143 حتى نهاية الكتاب', 'شرعي|مدخل إلى علوم القرآن|كامل المحاضرة', RR,
+  // الرابع
+  DQ+'من ص 1 حتى ص 27', DQ+'من ص 28 حتى ص 55', MQ, DQ+'من ص 56 حتى ص 83', DQ+'من ص 84 حتى ص 118', DQ+'من ص 119 حتى ص 144', RR,
+  // الخامس
+  DQ+'من ص 145 حتى ص 170', MQ, MQ, DQ+'من ص 171 حتى ص 199', DQ+'من ص 200 حتى ص 226', DQ+'من ص 227 حتى نهاية الكتاب', RR,
+  // السادس
+  ...rep('—|راحة واستدراك|',3), ...rep('—|الاختبار النصفي|',4),
+  // السابع
+  AN+'27 + 28', AN+'29 + 30', MF+'1 – 6', MF+'7 – 12', MF+'13 – 18', MF+'19 – 24', RR,
+  // الثامن
+  AN+'31 + 32', AN+'33 + 34', MF+'25 – 29', MF+'30 – 34', MF+'35 – 39', TT, RR,
+  // التاسع
+  AN+'35 + 36', AN+'37 + 38', TT, TT, TT, TT, RR,
+  // العاشر
+  AN+'39', AN+'40', TT, TT, TT, TT, RR,
+  // الحادي عشر
+  AN+'41', TT, TT, TT, TT, TT, RR,
+  // الثاني عشر والثالث عشر
+  ...rep('—|إجازة الاختبارات الجامعية / المدرسية|',14),
+  // الرابع عشر
+  ...rep('—|مراجعة واستدراك|',2), ...rep('—|الاختبار النهائي|',2)
+];
+const kindOf = c => /إجازة/.test(c) ? 'off' : /مراجعة/.test(c) ? 'rev' : /الاختبار/.test(c) ? 'exam' : /استدراك وراحة|راحة واستدراك/.test(c) ? 'rest' : 'study';
+const ISH = ISH_RAW.map((s,i) => { const [m,c,a] = s.split('|'); return {id:'i'+i, d:addD(ISH_START,i), w:Math.floor(i/7)+1, n:i%7+1, m, c, a:a||'', k:kindOf(c)}; });
+const ISH_FINAL = ISH.find(r => r.k==='exam' && r.w===14).d;
+const WN = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر'];
+const MZD = {
+  shafii:{n:'المذهب الشافعي — د. لبيب نجيب عبدالله', l:['المقدمة والكلام على ربع العبادات','تعريف الصلاة وشروطها','تعريف الطهارة، وكيفيتها، وأنواعها','أقسام المياه']},
+  hanbali:{n:'المذهب الحنبلي — عامر بهجت', l:['مقدمة','شروط المصلي','المياه']}
+};
+const TAH = ISH.filter(r => r.c === 'التأهيل الفقهي');
+const ishFor = ds => ISH.find(r => r.d === ds);
+const lessons = () => (MZD[S.mz] || MZD.shafii).l.concat((S.mzx||{})[S.mz] || []);
+const ishAmt = r => { if (r.a !== 'حسب المذهب المختار') return r.a; const k = TAH.findIndex(x => x.id === r.id), L = lessons(); return L[k] ? L[k] : 'الدرس '+(k+1)+' من القناة'; };
+const ishText = r => r.c+(ishAmt(r) ? '، '+ishAmt(r) : '');
+const ishDone = r => !!(S.checks[r.d]||{}).shr;
+const ISH_TODO = ISH.filter(r => r.k === 'study' || r.k === 'rev');
+
 // مهام مؤرخة تنضاف مرة وحدة، وإذا حذفها المستخدم ما ترجع
 const SEED = [
   ['sd1','2026-12-28','16:35','جهّز ملازم السلوك وصوّر الفهرس','عشان تتعدل المواضيع على منهجك','u'],
@@ -81,7 +130,7 @@ const DEF = () => ({ v:2, mig:1, sdd:SEED.map(x => x[0]),
     ...BUT.map(([c,d,t],i) => ({id:'e'+(i+3),c,ty:'Bütünleme',d,t,n:''}))],
   checks:{}, hide:{}, extra:seed({},[]), notes:{}, ideas:[], sp:'2027-02-15', em:'auto',
   rec:[], ov:{}, hist:{}, foc:{}, adj:[0,0,0,0,0,0], hj:0, th:'auto', hd:false, tw:45, tb:15, timer:null,
-  nt:{p:0,t:'key',e:'on'}, hilm:[], fam:{}, ses:{}
+  nt:{p:0,t:'key',e:'on'}, hilm:[], fam:{}, ses:{}, tk:{}, ishx:{}, mz:'shafii', mzx:{shafii:[],hanbali:[]}, mid:false
 });
 // يقبل نسخ الصفحة القديمة (v1) والجديدة، ويرفض الشكل الغلط
 function normalize(o){
@@ -94,6 +143,9 @@ function normalize(o){
   if (!(o.mig >= 1)){ R.exams = R.exams.slice(); BUT.forEach(([c,d,t]) => { if (!R.courses.some(x => x && x.id === c)) return; const i = R.exams.findIndex(e => e && e.c === c && e.ty === 'Bütünleme');
     if (i < 0) R.exams.push({id:'but-'+c,c,ty:'Bütünleme',d,t,n:''}); else if (!R.exams[i].d) R.exams[i] = {...R.exams[i],d,t}; }); }
   const had = Array.isArray(o.sdd) ? o.sdd : []; R.extra = seed(o.extra && isO(o.extra) ? o.extra : {},had); R.sdd = [...new Set([...had,...D.sdd])];
+  if (isO(o.ish)){ R.checks = {...R.checks}; ISH.forEach(r => { if (o.ish[r.id]) R.checks[r.d] = {...R.checks[r.d],shr:1}; }); } // من الصفحة القديمة
+  if (!MZD[R.mz]) R.mz = 'shafii'; R.mzx = {shafii:[],hanbali:[],...R.mzx}; for (const k in R.mzx) R.mzx[k] = Array.isArray(R.mzx[k]) ? R.mzx[k].map(String) : [];
+  for (const k in R.ishx) if (!Array.isArray(R.ishx[k])) delete R.ishx[k];
   R.v = 2; R.nt = Object.assign(D.nt, R.nt);
   R.courses = R.courses.filter(isO).map(c => ({...c, id:String(c.id), name:String(c.name||''), ak:Number(c.ak)||0, g:c.g||''}));
   R.exams = R.exams.filter(isO).map(e => ({...e, id:String(e.id), d:/^\d{4}-\d\d-\d\d$/.test(e.d)?e.d:'', t:/^\d\d:\d\d/.test(e.t)?e.t.slice(0,5):''}));
@@ -224,8 +276,10 @@ function plan(ds){
   if (st.length){ const at = {s1:540,s2:600,s3:660,s4:we ? A+60 : D+60,s5:we ? A+105 : D+120,s6:M+25};
     for (let i = L.length; i--;) if (/^s[1-6]$/.test(L[i].id)) L.splice(i,1);
     st.forEach(([id,c,x]) => add(id, at[id], `${{c3:'السلوك',c4:'الخدمات الأرضية'}[c]}: ${x}`, '','مذاكرة')); }
-  // مسار إشراق بعد العشاء، إلا ليلة الاختبار. في رمضان والصيف (العشاء متأخر) بعد العصر
-  if (!S.exams.some(e => e.d === addD(ds,1))) add('shr', ram || I > 1260 ? A+60 : I+60, 'مسار إشراق: مقرر اليوم', 'ابدأ بعشر دقايق بس، والباقي يجي','مسار');
+  // مسار إشراق بعد العشاء حسب خطة الفصل، إلا ليلة الاختبار. في رمضان والصيف (العشاء متأخر) بعد العصر
+  const ir = ishFor(ds), im = ram || I > 1260 ? A+60 : I+60;
+  if (ir && ir.k !== 'off' && !S.exams.some(e => e.d === addD(ds,1))) add('shr', im, 'إشراق: '+(ir.k === 'rest' ? (S.mid || ir.w < 6 ? 'كمّل اللي فاتك هالأسبوع' : 'حل الاختبار النصفي الاستدراكي') : ishText(ir)), ir.k === 'study' ? 'المحور: '+ir.m : ir.k === 'exam' ? 'ادعُ وتوكّل' : 'يوم استدراك وراحة','مسار');
+  (S.ishx[ds]||[]).forEach(e => L.push({id:e.id,m:im+60,x:'إشراق: '+e.x,n:'',tag:'مسار',own:0,ix:1,c:'f'}));
   L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; if (o && o.c) x.c = o.c; });
   const on = L.filter(x => !(S.ov[x.id]||{}).off);
   (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,sk:e.sk,len:e.len,w:e.w,ns:e.ns,c:e.c||'l'}));
@@ -319,4 +373,4 @@ function alarms(now = Date.now(), n = 30){
   return out.sort((a,b) => a.at-b.at);
 }
 const need = (v,w,t) => w >= 100 ? NaN : Math.max(0,Math.ceil(((t-v*w/100)/(1-w/100))*10-1e-6)/10);
-if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,rent,paid,rentText,durOf,wtOf,loadOf,nowTask,clash,parsePaste,sesOf,claudePrompt,set:o => S = o,get:() => S};
+if (typeof module !== 'undefined') module.exports = {ISH,ISH_TODO,ISH_FINAL,TAH,ishFor,ishText,ishAmt,ishDone,lessons,calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,rent,paid,rentText,durOf,wtOf,loadOf,nowTask,clash,parsePaste,sesOf,claudePrompt,set:o => S = o,get:() => S};

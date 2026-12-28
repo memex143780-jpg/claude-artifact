@@ -135,8 +135,26 @@
 </div>
 </section>
 
+<section class="view" id="v-ishraq">
+  <div class="dawn" id="dawn"></div>
+  <div class="card" id="ishT"></div>
+  <div class="card"><h2>خطة الفصل</h2><div class="wks" id="wks" role="group" aria-label="أسابيع الفصل"></div><div id="wkb"></div></div>
+  <div class="card"><h2>التأهيل الفقهي</h2><label>المذهب<select id="mz"><option value="shafii">الشافعي، د. لبيب نجيب عبدالله</option><option value="hanbali">الحنبلي، عامر بهجت</option></select></label><ol class="lz" id="mzl"></ol>
+    <form class="inl" id="lzf"><input id="lzx" aria-label="اسم الدرس الجديد" placeholder="درس جديد نزل في القناة" required><button type="submit">إضافة</button></form></div>
+  <div class="card"><h2>الاختبارات</h2><label class="stp"><input type="checkbox" id="mid">خلصت الاختبار النصفي الاستدراكي</label><p class="mute" id="ishF"></p></div>
+  <div class="card"><h2>مهمة خاصة بإشراق</h2><form id="ixf" class="two"><label>التاريخ<input type="date" id="ixd" required></label><label>المهمة<input id="ixx" placeholder="تلخيص، بث مباشر…" required></label><button class="pri full" type="submit">إضافة</button></form></div>
+</section>
+
+<section class="view" id="v-tools">
+  <div class="card mz"><div id="shd"></div><div><h2>ميزان اليوم</h2><p class="mute">علّم اللي طبّقته. الهدف مو الكمال، الهدف إنك تلاحظ نفسك.</p><div class="wk7" id="wk7"></div></div></div>
+  <h2 class="ask">وش اللي يصير لك الحين؟</h2>
+  <div class="arm" id="arm"></div>
+  <div class="card"><h2>وش طبّقت اليوم؟</h2><div id="tkl"></div></div>
+  <p class="les">من درس السلوك: <b>السلوك = الشخص (Kişi) + الموقف (Durum)</b>. تغيير الموقف (المكان، الجوال، الوقت) أسهل وأقوى من الاعتماد على قوة الإرادة لحالها.</p>
+</section>
+
 <section class="view" id="v-more">
-  <div class="menu"><button type="button" data-go="uni"><svg><use href="#i-book"/></svg>الاختبارات والمواد</button><button type="button" data-go="faith"><svg><use href="#i-moon"/></svg>أوقات الصلاة</button><button type="button" data-go="hilm"><svg><use href="#i-heart"/></svg>الحِلم</button><button type="button" data-go="life"><svg><use href="#i-day"/></svg>إنجازي ويومياتي</button></div>
+  <div class="menu"><button type="button" data-go="uni"><svg><use href="#i-book"/></svg>الاختبارات والمواد</button><button type="button" data-go="faith"><svg><use href="#i-moon"/></svg>أوقات الصلاة</button><button type="button" data-go="life"><svg><use href="#i-day"/></svg>إنجازي ويومياتي</button></div>
   <div class="card" id="ncard"><h2>التنبيهات</h2><p class="mute" id="nst"></p>
     <div class="two"><label>تنبيه الصلاة<select id="n-p"><option value="0">وقت الأذان</option><option value="5">قبلها 5 دقائق</option><option value="10">قبلها 10 دقائق</option><option value="15">قبلها 15 دقيقة</option><option value="-1">مطفي</option></select></label>
     <label class="full">تنبيه المهام<select id="n-t"><option value="key">المهم فقط (مذاكرة، إضافاتك، النوم)</option><option value="all">كل المهام</option><option value="off">مطفي</option></select></label>
@@ -165,9 +183,13 @@
 
 <nav id="nav">
   <button data-v="day" class="on" type="button"><svg><use href="#i-day"/></svg>اليوم</button>
+  <button data-v="ishraq" type="button"><svg><use href="#i-sun"/></svg>إشراق</button>
+  <button data-v="tools" type="button"><svg><use href="#i-shield"/></svg>أسلحتي</button>
   <button data-v="more" type="button"><svg><use href="#i-set"/></svg>المزيد</button>
 </nav>
 
+<dialog id="tool"><div class="between"><h2 id="o-h"></h2><button class="del" id="o-x" type="button" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button></div><p class="osay" id="o-s"></p>
+  <div class="seg" id="o-t"><button type="button" data-o="cure">العلاج</button><button type="button" data-o="pre">الوقاية</button><button type="button" data-o="why">ليش يصير؟</button><button type="button" data-o="sn">الدليل</button></div><div id="o-b"></div><button class="pri" id="o-k" type="button"></button></dialog>
 <dialog id="pst"><form method="dialog"><h2>الصق من Claude</h2><p class="mute">انسخ النص من المحادثة والصقه هنا، وكل شيء يروح مكانه.</p><textarea id="pst-t" rows="7" aria-label="النص"></textarea><div class="row gap"><button class="pri" value="ok">أضفها</button><button value="">إلغاء</button></div></form></dialog>
 <dialog id="ses"><div class="between"><h2 id="e-h"></h2><button class="del" id="e-x" type="button" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button></div>
   <div id="e-now"></div>
@@ -196,11 +218,12 @@
 <svg hidden style="display:none"><defs>
 <symbol id="i-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-day" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="i-bat" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM21 11v2M6 11v2M9 11v2"/></symbol><symbol id="i-ph" viewBox="0 0 24 24"><path d="M8 3h8v18H8zM11 18h2M3 3l18 18"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V6a1.5 1.5 0 0 1 3 0v5V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v8c0 4-2 7-5.500 7S6 19 4 14.500c-.6-1.500 1-2.500 2-1.500z"/></symbol><symbol id="i-eat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 15A6 6 0 1 1 15.500 15c-.6.5-.5 1-.5 1.500H9c0-.5 0-1-.5-1.500z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-dua" viewBox="0 0 24 24"><path d="M11 20v-5L7 9.500C6 8.500 7 7 8.200 8L11 11V4M13 20v-5l4-5.500c1-1 0-2.500-1.200-1.500L13 11V4M11 4c-3 3-6 5-6 10l2 6M13 4c3 3 6 5 6 10l-2 6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M3 19h18M6 15a6 6 0 0 1 12 0M12 3v3M4 7l2 2M20 7l-2 2"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10zM17 4v4M15 6h4"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 12 19 15 12 20z"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></symbol>
 <symbol id="i-bar" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10M3 20h18"/></symbol>
 <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
 </defs></svg>
-<script src="core.js"></script><script src="hilm.js"></script><script src="app.js"></script>
+<script src="core.js"></script><script src="hilm.js"></script><script src="soul.js"></script><script src="app.js"></script>
 </body></html>
