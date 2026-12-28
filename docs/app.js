@@ -46,7 +46,28 @@ function renderJournal(){
   const l = Object.keys(S.notes).filter(x => JF.some(k => (S.notes[x][k]||'').trim())).sort().reverse().slice(0,60);
   $('jl').innerHTML = l.map(x => { const n = S.notes[x], f = JF.map(k => (n[k]||'').trim()).find(Boolean); return `<button class="je" type="button" data-j="${esc(x)}"><b>${DAYS[dparse(x).getDay()]} ${esc(greg(dparse(x)))}</b><span class="mute">${esc(f.length > 90 ? f.slice(0,90)+'…' : f)}</span></button>`; }).join('') || '<p class="mute">أول ما تكتب يطلع يومك هنا.</p>';
 }
+function renderMust(){
+  const t = today(), {due,next,done,all} = must(plan(t).items,S.checks[t]||{},nowMin()), m = nowMin();
+  $('must').dataset.k = due.length ? 'due' : 'ok';
+  $('must').innerHTML = `<div class="between"><h2>${due.length ? 'ضروري: سويتها؟' : 'ما عليك شيء متأخر'}</h2><span class="mute">${done} من ${all} اليوم</span></div>`+
+    due.slice(0,mAll ? 99 : 3).map(x => `<div class="mr"><button class="mx" type="button" data-mg="${esc(x.id)}">${esc(x.x)}<small>${fmt(x.m)}</small></button><button class="pri" type="button" data-mc="${esc(x.id)}" aria-label="سويتها: ${esc(x.x)}">سويتها</button></div>`).join('')+
+    (next ? `<p class="mute gap">الجاية: ${esc(next.x)}، ${fmt(next.m)}${next.m-m <= 60 ? ` (بعد ${next.m-m} د)` : ''}</p>` : '')+
+    `<div class="row">${due.length > 3 ? `<button type="button" data-ma>${mAll ? 'أقل' : `باقي ${due.length-3} غيرها`}</button>` : ''}<button type="button" data-mp>الصق من Claude</button></div>`;
+}
+let mAll = false;
+$('must').onclick = async e => { const c = e.target.closest('[data-mc]'), g = e.target.closest('[data-mg]'), t = today();
+  if (c) change('انحسبت لك',() => { (S.checks[t] = S.checks[t] || {})[c.dataset.mc] = 1; snap(t); });
+  else if (e.target.closest('[data-ma]')){ mAll = !mAll; renderMust(); }
+  else if (g){ const id = g.dataset.mg, x = plan(t).items.find(i => i.id === id); if (!x) return; cur = t; go(x.c === 'u' ? 'uni' : x.c === 'l' ? 'life' : 'faith'); if (x.c !== 'l') document.querySelector(x.c === 'u' ? '[data-s=study]' : '[data-s=prog]').click(); renderToday();
+    const el = id === 'rv' ? document.querySelector('.jr') : [...document.querySelectorAll('.pane.on [data-c],#v-life.on [data-c]')].find(i => i.dataset.c === id); if (el) el.scrollIntoView({block:'center'}); }
+  else if (e.target.closest('[data-mp]')){ let s = ''; try { s = await navigator.clipboard.readText(); } catch(_){} let r = parsePaste(s); if (!r.notes.length && !r.tasks.length) { s = await askPaste(); if (s === null) return; r = parsePaste(s); }
+    applyPaste(r); } };
+const askPaste = () => new Promise(ok => { const d = $('pst'); $('pst-t').value = ''; d.onclose = () => ok(d.returnValue === 'ok' ? $('pst-t').value : null); d.returnValue = ''; d.showModal(); });
+function applyPaste(r){ let n = 0; const N1 = r.notes.filter(x => !((S.notes[x.d]||{})[x.k]||'').includes(x.x)), T1 = r.tasks.filter(x => !(S.extra[x.d]||[]).some(e => e.x === x.x)); n = N1.length+T1.length;
+  if (!n) return toast(r.notes.length+r.tasks.length ? 'كل هذا مضاف من قبل.' : 'ما لقيت شيء أضيفه. انسخ النص كامل من Claude.');
+  change(`انضاف ${n} في مكانها`,() => { N1.forEach(x => { const o = S.notes[x.d] = S.notes[x.d] || {}; o[x.k] = [o[x.k],(x.k === 'did' ? '• ' : '')+x.x].filter(Boolean).join('\n'); }); T1.forEach(x => (S.extra[x.d] = S.extra[x.d] || []).push({id:uid('x'),t:x.t,x:x.x,n:'',c:x.c})); }); }
 function renderToday(){
+  renderMust();
   const ds = cur, d = dparse(ds), P = plan(ds), ch = S.checks[ds] || {}, isT = ds === today(), tt = times(ds), nk = isT ? nextPrayer().k : -1;
   $('dname').textContent = DAYS[d.getDay()]+(isT ? ' (اليوم)' : '');
   $('dsub').textContent = [greg(d),hijri(ds),P.ph.label+(P.ex ? ' · وضع الاختبارات' : '')].filter(Boolean).join(' · ');
@@ -170,7 +191,7 @@ $('fam').onclick = e => { const b = e.target.closest('[data-f]'); if (b){ S.fam[
 $('hf').onsubmit = e => { e.preventDefault(); const x = {id:uid('h'),at:Date.now(),b:Number($('h-b').value),a:Number($('h-a').value),h:[...$('h-h').querySelectorAll('input:checked')].map(i => i.value),n:$('h-n').value.trim()}; change('انحفظ الموقف. الله يعينك ويقويك.',() => S.hilm.push(x)); e.target.reset(); ['a','b'].forEach(k => $('h-'+k+'v').textContent = $('h-'+k).value); };
 $('h-l').onclick = e => { const b = e.target.closest('[data-hd]'); if (b) change('انحذف الموقف',() => S.hilm = S.hilm.filter(x => x.id !== b.dataset.hd)); };
 $('nav').onclick = e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); };
-window.appBack = () => { if ($('ses').open){ $('ses').close(); return true; } if ($('sheet').open){ $('sheet').close(); return true; } if (tab !== 'faith'){ go('faith'); return true; } if (cur !== today()){ cur = today(); renderToday(); return true; } return false; };
+window.appBack = () => { if ($('pst').open){ $('pst').close(); return true; } if ($('ses').open){ $('ses').close(); return true; } if ($('sheet').open){ $('sheet').close(); return true; } if (tab !== 'faith'){ go('faith'); return true; } if (cur !== today()){ cur = today(); renderToday(); return true; } return false; };
 window.appResume = () => { if (purge()) save(); cur = last === today() ? cur : today(); last = today(); renderAll(); sync(); };
 window.appImport = txt => { try { const o = normalize(JSON.parse(txt)); change('تم الاستيراد',() => S = o); $('io').value = ''; } catch(e){ toast('النص أو الملف غير صحيح، وبياناتك ما تغيرت.'); } };
 window.appMsg = m => toast(m);
@@ -272,7 +293,7 @@ if (purge()) save();
 document.body.dataset.t = 'faith'; $('h1').textContent = H1.faith; document.querySelector('.slot').appendChild($('dayc'));
 renderAll(); sync();
 setInterval(() => { if (S.timer || tab === 'uni' || $('ses').open) renderTimer(); },1000);
-setInterval(() => { const t = today(); if (last !== t) return window.appResume(); renderHeader(); if (cur === t) renderToday(); },30000);
+setInterval(() => { const t = today(); if (last !== t) return window.appResume(); renderHeader(); if (cur === t) renderToday(); else renderMust(); },30000);
 document.addEventListener('visibilitychange',() => { if (document.hidden){ if (syncT) sync(); } else if (!N) window.appResume(); });
 $('ios').hidden = !IOS || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 if (!N && 'serviceWorker' in navigator && location.protocol.startsWith('http')){ const had = !!navigator.serviceWorker.controller; let once = false; navigator.serviceWorker.addEventListener('controllerchange',() => { if (had && !once && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ once = true; location.reload(); } }); navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r => {

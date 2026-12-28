@@ -54,7 +54,19 @@ const STUDY = {
   '2027-01-04':[['s2','c3','20 سؤال خفيفة، وبعدها ارتح']],
   '2027-01-05':[['s1','c4','مراجعة كل الملخصات'],['s2','c4','اختبار كامل بوقت وبدون كتاب'],['s4','c4','راجع أغلاطك بس'],['s6','c4','بطاقات خفيفة ثم نوم بدري']]
 };
-const DEF = () => ({ v:2, mig:1,
+// مهام مؤرخة تنضاف مرة وحدة، وإذا حذفها المستخدم ما ترجع
+const SEED = [
+  ['sd1','2026-12-28','16:35','جهّز ملازم السلوك وصوّر الفهرس','عشان تتعدل المواضيع على منهجك','u'],
+  ['sd2','2027-01-01','18:20','إكمال صحبة القرآن: النص الأول','الشيخ عبد الكريم الحازمي. 28 دقيقة، والدفتر في يدك','f','v',28],
+  ['sd3','2027-01-02','18:20','إكمال صحبة القرآن: النص الثاني','28 دقيقة، وبعدها لخّصه كامل في 5 أسطر','f','v',28]];
+function seed(extra, had){
+  const E = {...extra};
+  SEED.forEach(([id,d,t,x,n,c,sk,len]) => { if (had.includes(id)) return;
+    if (sk && Object.keys(extra).some(k => (extra[k]||[]).some(e => e && /صحبة القرآن/.test(e.x)))) return;
+    E[d] = [...(E[d]||[]),{id,t,x,n,c,...(sk ? {sk,len} : {ns:1})}]; });
+  return E;
+}
+const DEF = () => ({ v:2, mig:1, sdd:SEED.map(x => x[0]),
   courses:[
     {id:'c1',term:'fall',name:'MAT127 Matematik',ak:6,g:''},{id:'c2',term:'fall',name:'HYM101 Sivil Havacılığa Giriş',ak:7,g:''},
     {id:'c3',term:'fall',name:'HYM105 Davranış Bilimlerine Giriş',ak:4,g:''},{id:'c4',term:'fall',name:'HYM103 Yer Hizmetleri',ak:4,g:''},
@@ -67,7 +79,7 @@ const DEF = () => ({ v:2, mig:1,
     {id:'e1',c:'c7',ty:'Final',d:'2026-12-26',t:'12:00',n:'أونلاين'},
     {id:'e2',c:'c6',ty:'Final',d:'2026-12-26',t:'13:00',n:'أونلاين'},
     ...BUT.map(([c,d,t],i) => ({id:'e'+(i+3),c,ty:'Bütünleme',d,t,n:''}))],
-  checks:{}, hide:{}, extra:{}, notes:{}, ideas:[], sp:'2027-02-15', em:'auto',
+  checks:{}, hide:{}, extra:seed({},[]), notes:{}, ideas:[], sp:'2027-02-15', em:'auto',
   rec:[], ov:{}, hist:{}, foc:{}, adj:[0,0,0,0,0,0], hj:0, th:'auto', hd:false, tw:45, tb:15, timer:null,
   nt:{p:0,t:'key',e:'on'}, hilm:[], fam:{}, ses:{}
 });
@@ -81,6 +93,7 @@ function normalize(o){
   R.mig = 1; // مرة وحدة: مواعيد البوتنلمه للنسخ القديمة، بدون لمس تاريخ كتبه المستخدم
   if (!(o.mig >= 1)){ R.exams = R.exams.slice(); BUT.forEach(([c,d,t]) => { if (!R.courses.some(x => x && x.id === c)) return; const i = R.exams.findIndex(e => e && e.c === c && e.ty === 'Bütünleme');
     if (i < 0) R.exams.push({id:'but-'+c,c,ty:'Bütünleme',d,t,n:''}); else if (!R.exams[i].d) R.exams[i] = {...R.exams[i],d,t}; }); }
+  const had = Array.isArray(o.sdd) ? o.sdd : []; R.extra = seed(o.extra && isO(o.extra) ? o.extra : {},had); R.sdd = [...new Set([...had,...D.sdd])];
   R.v = 2; R.nt = Object.assign(D.nt, R.nt);
   R.courses = R.courses.filter(isO).map(c => ({...c, id:String(c.id), name:String(c.name||''), ak:Number(c.ak)||0, g:c.g||''}));
   R.exams = R.exams.filter(isO).map(e => ({...e, id:String(e.id), d:/^\d{4}-\d\d-\d\d$/.test(e.d)?e.d:'', t:/^\d\d:\d\d/.test(e.t)?e.t.slice(0,5):''}));
@@ -117,7 +130,7 @@ function faithBlocks(ds, items){
 }
 // جلسات التثبيت: k نوعها (u مذاكرة، v مقطع مسار إشراق)، وlen مدتها بالدقائق
 const LESSON = new Set(['mq','hf','shr','v2','hq','ses-shr']);
-const sesOf = x => x.id === 'shr' || x.sk === 'v' || (x.own === 1 && x.c === 'f') ? {k:'v',len:60} : x.c === 'u' && x.tag !== 'اختبار' && !x.id.startsWith('pp') && x.id !== 'es' ? {k:'u',len:45} : null;
+const sesOf = x => x.ns ? null : x.id === 'shr' || x.sk === 'v' || (x.own === 1 && x.c === 'f') ? {k:'v',len:x.len||60} : x.c === 'u' && x.tag !== 'اختبار' && !x.id.startsWith('pp') && x.id !== 'es' ? {k:'u',len:45} : null;
 const PASS = 80;
 function claudePrompt(k, name, sum, par){
   const L = [k === 'v' ? `شفت مقطع شرعي بعنوان: ${name}.` : `أذاكر: ${name}.`];
@@ -167,7 +180,7 @@ function plan(ds){
   if (ram) add('tr', I+15, 'صلاة التراويح', 'مع الإمام حتى ينصرف','رمضان');
   add('hm', I+20+late, 'ارجع البيت مباشرة — لا لفّ', 'هنا كان يضيع الوقت');
   add('mf', I+30+late, 'مالية حملة رجال الفجر + المكالمات (25 د)', 'اكتب قبلها: مين أكلّم؟ وش أبي منه؟');
-  add('rv', Math.max(1300, I+60+late), 'الصح والغلط + قراءة الأهداف');
+  add('rv', Math.max(1300, I+60+late), 'اكتب يومياتك: الصح والغلط + الأهداف');
   add('wt', Math.max(1320, I+75+late), 'الوتر + أذكار النوم + آية الكرسي');
   add('sl', Math.max(1350, I+90+late), 'النوم', 'عشان الفجر والتسجيل');
   if (S.exams.some(e => e.d === addD(ds,1))) L.splice(L.findIndex(x => x.id==='mf'),1); // ليلة الاختبار للمذاكرة
@@ -216,7 +229,7 @@ function plan(ds){
   if (!S.exams.some(e => e.d === addD(ds,1))) add('shr', ram || I > 1260 ? A+60 : I+60, 'مسار إشراق: مقرر اليوم', 'ابدأ بعشر دقايق بس، والباقي يجي','مسار');
   L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; if (o && o.c) x.c = o.c; });
   const on = L.filter(x => !(S.ov[x.id]||{}).off);
-  (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,sk:e.sk,c:e.c||'l'}));
+  (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,sk:e.sk,len:e.len,ns:e.ns,c:e.c||'l'}));
   S.rec.filter(r => r.days.includes(wd) && (!r.from || ds >= r.from)).forEach(r => on.push({id:r.id,m:toM(r.t),x:r.x,n:r.n||'',tag:'أسبوعي',own:2,c:r.c||'u'}));
   on.forEach(x => x.c = x.c || catOf(x));
   const hid = S.hide[ds] || [], items = on.filter(x => !hid.includes(x.id)).sort((a,b) => a.m-b.m);
@@ -241,6 +254,24 @@ function nudge(ds, items, ch, m){
   return {k:'bad',h:NUDGE[i][0],b:NUDGE[i][1]};
 }
 
+// الضروري: وش حان وقته اليوم وما تعلّم عليه. الفرائض أول، ثم الأقدم
+const PRAY = ['fj','zr','as','mg','is'], MUST = new Set([...PRAY,'az','am','mq','hf','shr','rv','wt']);
+function must(items, ch, m){
+  const a = items.filter(x => MUST.has(x.id) || x.own === 1 || ['مذاكرة','دراسة','اختبار'].includes(x.tag)), open = a.filter(x => !ch[x.id]);
+  const p = x => PRAY.includes(x.id) ? 0 : 1;
+  return {due:open.filter(x => x.m <= m).sort((x,y) => p(x)-p(y) || x.m-y.m), next:open.filter(x => x.m > m).sort((x,y) => x.m-y.m)[0] || null, done:a.length-open.length, all:a.length};
+}
+// نص جاهز من Claude ينلصق في التطبيق: «يوم/سويت/ضيّعت/الصح/الغلط/كتبت» و«مهمة تاريخ وقت قسم: النص»
+const PK = {'سويت':'did','ضيّعت':'lost','الصح':'ok','الغلط':'no','كتبت':'wr'}, PC = {'إيمان':'f','جامعة':'u','يومي':'l'};
+function parsePaste(text){
+  const R = {notes:[],tasks:[]}; let d = '';
+  String(text||'').split(/\r?\n/).forEach(l => { l = l.trim().slice(0,1000); let r;
+    if ((r = l.match(/^يوم (\d{4}-\d\d-\d\d)$/))) d = r[1];
+    else if ((r = l.match(/^مهمة (\d{4}-\d\d-\d\d) ([01]\d|2[0-3]):([0-5]\d) (إيمان|جامعة|يومي): (.+)$/))) R.tasks.push({d:r[1],t:r[2]+':'+r[3],c:PC[r[4]],x:r[5]});
+    else if (d && (r = l.match(/^(سويت|ضيّعت|الصح|الغلط|كتبت): (.+)$/))) R.notes.push({d,k:PK[r[1]],x:r[2]}); });
+  return R;
+}
+
 // قائمة التنبيهات لـ 30 يوم قدّام. s=1 صامت (للودجت فقط)
 function alarms(now = Date.now(), n = 30){
   const out = [], t0 = dstr(new Date(now)), push = (ds,m,k,title,body='',s=0) => { const d = dparse(ds); d.setHours(0,Math.round(m),0,0); const at = d.getTime(); if (at > now-60000) out.push({at,k,title,body,s}); };
@@ -261,4 +292,4 @@ function alarms(now = Date.now(), n = 30){
   return out.sort((a,b) => a.at-b.at);
 }
 const need = (v,w,t) => w >= 100 ? NaN : Math.max(0,Math.ceil(((t-v*w/100)/(1-w/100))*10-1e-6)/10);
-if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,sesOf,claudePrompt,set:o => S = o,get:() => S};
+if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,must,parsePaste,sesOf,claudePrompt,set:o => S = o,get:() => S};

@@ -27,6 +27,7 @@
 <main class="wrap">
   <div class="card" id="ios" hidden><h2>أضفه للشاشة الرئيسية</h2><p>في سفاري اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». افتحه بعدها من الأيقونة.</p><p class="mute">أضفه قبل ما تدخل بياناتك: بيانات الأيقونة منفصلة عن بيانات سفاري.</p></div>
   <div class="card" id="askn" hidden><h2>فعّل التنبيهات</h2><p class="mute">يذكّرك بالصلوات والاختبارات وجلسات المذاكرة، حتى والتطبيق مقفل.</p><button class="pri" id="asknb" type="button">تفعيل</button></div>
+<div class="card" id="must"></div>
 <section class="view on" id="v-faith">
   <div class="seg"><button type="button" data-s="prog" class=on>برنامج اليوم</button><button type="button" data-s="less">الدروس</button><button type="button" data-s="times">الصلوات</button><button type="button" data-s="hab">التزامي</button></div>
 <div class="pane on" id="p-prog">
@@ -178,6 +179,7 @@
   <button data-v="more" type="button"><svg><use href="#i-set"/></svg>المزيد</button>
 </nav>
 
+<dialog id="pst"><form method="dialog"><h2>الصق من Claude</h2><p class="mute">انسخ النص من المحادثة والصقه هنا، وكل شيء يروح مكانه.</p><textarea id="pst-t" rows="7" aria-label="النص"></textarea><div class="row gap"><button class="pri" value="ok">أضفها</button><button value="">إلغاء</button></div></form></dialog>
 <dialog id="ses"><div class="between"><h2 id="e-h"></h2><button class="del" id="e-x" type="button" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button></div>
   <div class="etime"><strong id="e-c"></strong><button class="pri" id="e-go" type="button"></button></div>
   <label id="e-vl">عنوان المقطع<input id="e-v"></label>
