@@ -124,13 +124,12 @@ const catOf = x => FAITH.has(x.id) ? 'f' : ['مذاكرة','دراسة','اخت�
 // تجميع برنامج الإيمان حول الصلوات
 function faithBlocks(ds, items){
   const [F,,D,A,M,I] = times(ds).t, fri = dparse(ds).getDay() === 5;
-  const B = [['الفجر',F,-1e9],['بعد الفجر',F+40,F+40],[fri ? 'الجمعة' : 'الظهر',D,D-95],['العصر',A,A],['المغرب',M,M],['العشاء والوتر',I,I]].map(([n,t,from]) => ({n,t,from,items:[]}));
+  const B = [['الفجر',F,-1e9],['الصباح',F+40,F+40],[fri ? 'الجمعة' : 'الظهر',D,D-95],['العصر',A,A],['المغرب',M,M],['العشاء والوتر',I,I]].map(([n,t,from]) => ({n,t,from,items:[]}));
   items.forEach(x => B.filter(b => x.m >= b.from).pop().items.push(x));
   return B.filter(b => b.items.length);
 }
 // جلسات التثبيت: k نوعها (u مذاكرة، v مقطع مسار إشراق)، وlen مدتها بالدقائق
-const LESSON = new Set(['mq','hf','shr','v2','hq','ses-shr']);
-const sesOf = x => x.ns ? null : x.id === 'shr' || x.sk === 'v' || (x.own === 1 && x.c === 'f') ? {k:'v',len:x.len||60} : x.c === 'u' && x.tag !== 'اختبار' && !x.id.startsWith('pp') && x.id !== 'es' ? {k:'u',len:45} : null;
+const sesOf = x => x.ns ? null : x.id === 'shr' || x.sk === 'v' || (x.own === 1 && x.c === 'f') ? {k:'v',len:x.len||60} : x.c === 'u' && x.tag !== 'اختبار' && !x.id.startsWith('pp') && x.id !== 'es' ? {k:'u',len:x.len||45} : null;
 const PASS = 80;
 function claudePrompt(k, name, sum, par){
   const L = [k === 'v' ? `شفت مقطع شرعي بعنوان: ${name}.` : `أذاكر: ${name}.`];
@@ -224,13 +223,13 @@ function plan(ds){
   const st = (STUDY[ds]||[]).filter(([,c]) => S.exams.some(e => e.c === c && e.d >= ds));
   if (st.length){ const at = {s1:540,s2:600,s3:660,s4:we ? A+60 : D+60,s5:we ? A+105 : D+120,s6:M+25};
     for (let i = L.length; i--;) if (/^s[1-6]$/.test(L[i].id)) L.splice(i,1);
-    st.forEach(([id,c,x]) => add(id, at[id], `${short(course(c).name)}: ${x}`, '45 د + 15 راحة. قدّم مواضيع ملزمتك لو اختلفت','مذاكرة')); }
+    st.forEach(([id,c,x]) => add(id, at[id], `${{c3:'السلوك',c4:'الخدمات الأرضية'}[c]}: ${x}`, '','مذاكرة')); }
   // مسار إشراق بعد العشاء، إلا ليلة الاختبار. في رمضان والصيف (العشاء متأخر) بعد العصر
   if (!S.exams.some(e => e.d === addD(ds,1))) add('shr', ram || I > 1260 ? A+60 : I+60, 'مسار إشراق: مقرر اليوم', 'ابدأ بعشر دقايق بس، والباقي يجي','مسار');
   L.forEach(x => { const o = S.ov[x.id]; if (o && o.dm) x.m += o.dm; if (o && o.c) x.c = o.c; });
   const on = L.filter(x => !(S.ov[x.id]||{}).off);
-  (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,sk:e.sk,len:e.len,ns:e.ns,c:e.c||'l'}));
-  S.rec.filter(r => r.days.includes(wd) && (!r.from || ds >= r.from)).forEach(r => on.push({id:r.id,m:toM(r.t),x:r.x,n:r.n||'',tag:'أسبوعي',own:2,c:r.c||'u'}));
+  (S.extra[ds]||[]).forEach(e => on.push({id:e.id,m:toM(e.t),x:e.x,n:e.n||'',tag:'إضافي',own:1,sk:e.sk,len:e.len,w:e.w,ns:e.ns,c:e.c||'l'}));
+  S.rec.filter(r => r.days.includes(wd) && (!r.from || ds >= r.from)).forEach(r => on.push({id:r.id,m:toM(r.t),x:r.x,n:r.n||'',tag:'أسبوعي',own:2,len:r.len,w:r.w,c:r.c||'u'}));
   on.forEach(x => x.c = x.c || catOf(x));
   const hid = S.hide[ds] || [], items = on.filter(x => !hid.includes(x.id)).sort((a,b) => a.m-b.m);
   return {ph, ex, ram, items, hidden:on.length-items.length};
@@ -254,12 +253,18 @@ function nudge(ds, items, ch, m){
   return {k:'bad',h:NUDGE[i][0],b:NUDGE[i][1]};
 }
 
-// الضروري: وش حان وقته اليوم وما تعلّم عليه. الفرائض أول، ثم الأقدم
-const PRAY = ['fj','zr','as','mg','is'], MUST = new Set([...PRAY,'az','am','mq','hf','shr','rv','wt']);
-function must(items, ch, m){
-  const a = items.filter(x => MUST.has(x.id) || x.own === 1 || ['مذاكرة','دراسة','اختبار'].includes(x.tag)), open = a.filter(x => !ch[x.id]);
-  const p = x => PRAY.includes(x.id) ? 0 : 1;
-  return {due:open.filter(x => x.m <= m).sort((x,y) => p(x)-p(y) || x.m-y.m), next:open.filter(x => x.m > m).sort((x,y) => x.m-y.m)[0] || null, done:a.length-open.length, all:a.length};
+const PRAY = ['fj','zr','as','mg','is'];
+// النجاح إيجار يومي: الصلوات الخمس + جلسة مذاكرة وحدة + قرآن أو درس واحد
+function rent(items, ch){
+  const N5 = ['الفجر','الظهر','العصر','المغرب','العشاء'], P = PRAY.map((id,i) => [items.find(x => x.id === id),N5[i]]).filter(([x]) => x).map(([x,n]) => ({n:x.x === 'صلاة الجمعة' ? 'الجمعة' : n,ok:!!ch[x.id]}));
+  const one = (n,l) => { if (l.length) P.push({n,ok:l.some(x => ch[x.id])}); };
+  one('مذاكرة',items.filter(x => ['مذاكرة','دراسة','اختبار'].includes(x.tag))); one('قرآن أو درس',items.filter(x => ['hf','mq','shr'].includes(x.id)));
+  return {list:P,ok:P.filter(x => x.ok).length,n:P.length};
+}
+const paid = ds => { const h = S.hist[ds]; if (h && h.r) return h.r[0] >= h.r[1]; const c = S.checks[ds]; if (!c) return false; const r = rent(plan(ds).items,c); return r.ok >= r.n; };
+function rentText(ds, r){
+  if (r.ok >= r.n) return ['دفعت إيجار اليوم، ما شاء الله','نجحت اليوم. بس النجاح إيجار مو ملك، وبكرة له إيجاره.'];
+  return paid(addD(ds,-1)) ? ['نجحت أمس، وباقي تنجح اليوم','النجاح مو ملك، النجاح إيجار يندفع كل يوم. نجاح أمس ما يغطي اليوم.'] : ['إيجار اليوم ينتظرك','أمس راح. النجاح إيجار يندفع كل يوم، واليوم تقدر تدفعه.'];
 }
 // نص جاهز من Claude ينلصق في التطبيق: «يوم/سويت/ضيّعت/الصح/الغلط/كتبت» و«مهمة تاريخ وقت قسم: النص»
 const PK = {'سويت':'did','ضيّعت':'lost','الصح':'ok','الغلط':'no','كتبت':'wr'}, PC = {'إيمان':'f','جامعة':'u','يومي':'l'};
@@ -270,6 +275,28 @@ function parsePaste(text){
     else if ((r = l.match(/^مهمة (\d{4}-\d\d-\d\d) ([01]\d|2[0-3]):([0-5]\d) (إيمان|جامعة|يومي): (.+)$/))) R.tasks.push({d:r[1],t:r[2]+':'+r[3],c:PC[r[4]],x:r[5]});
     else if (d && (r = l.match(/^(سويت|ضيّعت|الصح|الغلط|كتبت): (.+)$/))) R.notes.push({d,k:PK[r[1]],x:r[2]}); });
   return R;
+}
+
+// الزحمة: كم تاخذ المهمة (دقائق) وكم جهدها (1 خفيفة، 2 متوسطة، 3 ثقيلة). اللي مدته 0 ما يحجز وقت
+const DUR = {fj:40,zr:25,as:15,mg:15,is:20,tr:60,eid:60,rf:45,mq:25,hf:25,kf:60,lu:25,wk:30,v1:60,v2:40,v3:60,v4:45,v5:30,mf:25,hq:60,rv:15}, MID = new Set(['rf','mq','hf','mf','hq','v1','v2','v3']), DAYMAX = 360;
+const durOf = x => x.tag === 'اختبار' ? 60 : x.id.startsWith('pp') ? 40 : x.own ? x.len || (sesOf(x)||{len:30}).len : (sesOf(x)||{}).len || DUR[x.id] || 0;
+const wtOf = x => x.w || (x.tag === 'اختبار' || (sesOf(x) && !(x.own && x.len <= 30)) ? 3 : x.own || MID.has(x.id) ? 2 : 1);
+const loadOf = l => l.reduce((s,x) => s+durOf(x)*[0,0,.5,1][wtOf(x)],0);
+const nowTask = (items, ch, m) => items.filter(x => !ch[x.id] && x.m <= m && m < x.m+durOf(x)).sort((a,b) => b.m-a.m)[0] || null;
+// c = {id,m,len,w,c}: وش يصير لو حطيتها هنا؟ now = دقيقة الحين إذا كان اليوم نفسه، وإلا null
+function clash(ds, items, c, now){
+  const o = items.filter(x => x.id !== c.id), T = times(ds).t, sl = (o.find(x => x.id === 'sl')||{m:1350}).m, end = c.m+c.len, busy = o.filter(durOf), W = [];
+  const hit = m => busy.filter(x => m < x.m+durOf(x) && x.m < m+c.len);
+  const h = hit(c.m), pr = h.find(x => PRAY.includes(x.id)), ot = h.find(x => !PRAY.includes(x.id)), load = loadOf(o)+c.len*[0,0,.5,1][c.w], over = load > DAYMAX && c.w > 1;
+  if (ot) W.push({k:'clash',bad:1,x:ot});
+  if (pr) W.push({k:'pray',bad:1,x:pr});
+  if (end > sl || c.m < T[0]-40) W.push({k:'sleep',bad:1});
+  if (over) W.push({k:'load',bad:1,h:Math.round(load/30)/2});
+  if (S.exams.some(e => e.d === addD(ds,1)) && c.c !== 'u' && c.w > 1) W.push({k:'eve',bad:1});
+  if (!ot && c.w === 3 && busy.some(x => wtOf(x) === 3 && (Math.abs(x.m+durOf(x)-c.m) < 10 || Math.abs(x.m-end) < 10))) W.push({k:'tight'});
+  let slot = null;
+  if (h.length || W.some(w => w.k === 'sleep')) for (let m = Math.ceil(Math.max(T[1]+40,now === null ? 0 : now)/5)*5; m+c.len <= sl; m += 5) if (!hit(m).length && (slot === null || Math.abs(m-c.m) < Math.abs(slot-c.m))) slot = m;
+  return {w:W,slot:over ? null : slot,end};
 }
 
 // قائمة التنبيهات لـ 30 يوم قدّام. s=1 صامت (للودجت فقط)
@@ -292,4 +319,4 @@ function alarms(now = Date.now(), n = 30){
   return out.sort((a,b) => a.at-b.at);
 }
 const need = (v,w,t) => w >= 100 ? NaN : Math.max(0,Math.ceil(((t-v*w/100)/(1-w/100))*10-1e-6)/10);
-if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,must,parsePaste,sesOf,claudePrompt,set:o => S = o,get:() => S};
+if (typeof module !== 'undefined') module.exports = {calcTimes,times,plan,alarms,need,normalize,DEF,PT,addD,dayNo,phaseOf,hijMD,toM,faithBlocks,hilmStats,nudge,rent,paid,rentText,durOf,wtOf,loadOf,nowTask,clash,parsePaste,sesOf,claudePrompt,set:o => S = o,get:() => S};

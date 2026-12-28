@@ -12,14 +12,11 @@ UID:2026-12-28-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261228T060000Z
 DTEND:20261228T064500Z
-SUMMARY:Davranış Bilimlerine Giriş: الشخصية والإدراك (k
- işilik\, algı)
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: الشخصية والإدراك (kişilik\, algı)
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: الشخصية والإدرا
- ك (kişilik\, algı)
+DESCRIPTION:السلوك: الشخصية والإدراك (kişilik\, alg
+ ı)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -28,13 +25,10 @@ UID:2026-12-28-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261228T070000Z
 DTEND:20261228T074500Z
-SUMMARY:Davranış Bilimlerine Giriş: ملخص صفحة + 10 أسئلة
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: ملخص صفحة + 10 أسئلة
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: ملخص صفحة + 10 أسئ
- لة
+DESCRIPTION:السلوك: ملخص صفحة + 10 أسئلة
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -43,12 +37,12 @@ UID:2026-12-28-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261228T111200Z
 DTEND:20261228T115700Z
-SUMMARY:Yer Hizmetleri: المقدمة والتراخيص (SHY-22)
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: المقدمة والتراخيص 
+ (SHY-22)
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: المقدمة والتراخيص (SHY-22)
+DESCRIPTION:الخدمات الأرضية: المقدمة والتراخ
+ يص (SHY-22)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -70,13 +64,10 @@ UID:2026-12-28-s6@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261228T151800Z
 DTEND:20261228T160300Z
-SUMMARY:Davranış Bilimlerine Giriş: بطاقات المصطلحات
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: بطاقات المصطلحات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: بطاقات المصطلحا
- ت
+DESCRIPTION:السلوك: بطاقات المصطلحات
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -98,14 +89,12 @@ UID:2026-12-29-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261229T060000Z
 DTEND:20261229T064500Z
-SUMMARY:Davranış Bilimlerine Giriş: التعلم والاتجاهات 
- (öğrenme\, tutum)
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: التعلم والاتجاهات (öğrenme\, tutu
+ m)
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: التعلم والاتجاه
- ات (öğrenme\, tutum)
+DESCRIPTION:السلوك: التعلم والاتجاهات (öğrenme\, 
+ tutum)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -114,13 +103,10 @@ UID:2026-12-29-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261229T070000Z
 DTEND:20261229T074500Z
-SUMMARY:Davranış Bilimlerine Giriş: ملخص صفحة + 10 أسئلة
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: ملخص صفحة + 10 أسئلة
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: ملخص صفحة + 10 أسئ
- لة
+DESCRIPTION:السلوك: ملخص صفحة + 10 أسئلة
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -129,12 +115,12 @@ UID:2026-12-29-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261229T111200Z
 DTEND:20261229T115700Z
-SUMMARY:Yer Hizmetleri: خدمات الركاب: check-in\, boarding
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: خدمات الركاب: check-in\
+ , boarding
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: خدمات الركاب: check-in\, boarding
+DESCRIPTION:الخدمات الأرضية: خدمات الركاب: check
+ -in\, boarding
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -143,12 +129,11 @@ UID:2026-12-29-s6@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261229T151800Z
 DTEND:20261229T160300Z
-SUMMARY:Yer Hizmetleri: بطاقات المصطلحات
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: بطاقات المصطلحات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: بطاقات المصطلحات
+DESCRIPTION:الخدمات الأرضية: بطاقات المصطلحا
+ ت
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -170,12 +155,10 @@ UID:2026-12-30-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261230T060000Z
 DTEND:20261230T064500Z
-SUMMARY:Davranış Bilimlerine Giriş: الدافعية (motivasyon)
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: الدافعية (motivasyon)
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: الدافعية (motivasyon)
+DESCRIPTION:السلوك: الدافعية (motivasyon)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -184,13 +167,10 @@ UID:2026-12-30-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261230T070000Z
 DTEND:20261230T074500Z
-SUMMARY:Davranış Bilimlerine Giriş: ملخص صفحة + 10 أسئلة
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: ملخص صفحة + 10 أسئلة
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: ملخص صفحة + 10 أسئ
- لة
+DESCRIPTION:السلوك: ملخص صفحة + 10 أسئلة
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -199,12 +179,12 @@ UID:2026-12-30-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261230T111300Z
 DTEND:20261230T115800Z
-SUMMARY:Yer Hizmetleri: الأمتعة والشحن: bagaj\, kargo
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: الأمتعة والشحن: bagaj
+ \, kargo
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: الأمتعة والشحن: bagaj\, kargo
+DESCRIPTION:الخدمات الأرضية: الأمتعة والشحن: b
+ agaj\, kargo
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -213,13 +193,10 @@ UID:2026-12-30-s6@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261230T151900Z
 DTEND:20261230T160400Z
-SUMMARY:Davranış Bilimlerine Giriş: بطاقات المصطلحات
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: بطاقات المصطلحات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: بطاقات المصطلحا
- ت
+DESCRIPTION:السلوك: بطاقات المصطلحات
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -241,14 +218,11 @@ UID:2026-12-31-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261231T060000Z
 DTEND:20261231T064500Z
-SUMMARY:Davranış Bilimlerine Giriş: الجماعات والقيادة 
- (grup\, liderlik)
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: الجماعات والقيادة (grup\, liderlik)
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: الجماعات والقيا
- دة (grup\, liderlik)
+DESCRIPTION:السلوك: الجماعات والقيادة (grup\, lider
+ lik)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -257,13 +231,10 @@ UID:2026-12-31-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261231T070000Z
 DTEND:20261231T074500Z
-SUMMARY:Davranış Bilimlerine Giriş: ملخص صفحة + 10 أسئلة
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: ملخص صفحة + 10 أسئلة
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: ملخص صفحة + 10 أسئ
- لة
+DESCRIPTION:السلوك: ملخص صفحة + 10 أسئلة
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -272,12 +243,12 @@ UID:2026-12-31-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261231T111300Z
 DTEND:20261231T115800Z
-SUMMARY:Yer Hizmetleri: الساحة: ramp\, apron\, GSE\, FOD
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: الساحة: ramp\, apron\, GSE\,
+  FOD
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: الساحة: ramp\, apron\, GSE\, FOD
+DESCRIPTION:الخدمات الأرضية: الساحة: ramp\, apron\, G
+ SE\, FOD
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -286,12 +257,11 @@ UID:2026-12-31-s6@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20261231T152000Z
 DTEND:20261231T160500Z
-SUMMARY:Yer Hizmetleri: بطاقات المصطلحات
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: بطاقات المصطلحات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: بطاقات المصطلحات
+DESCRIPTION:الخدمات الأرضية: بطاقات المصطلحا
+ ت
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -313,14 +283,12 @@ UID:2027-01-01-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270101T060000Z
 DTEND:20270101T064500Z
-SUMMARY:Davranış Bilimlerine Giriş: الاتصال والثقافة (i
- letişim\, kültür)
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: الاتصال والثقافة (iletişim\, kült
+ ür)
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: الاتصال والثقاف
- ة (iletişim\, kültür)
+DESCRIPTION:السلوك: الاتصال والثقافة (iletişim\, k
+ ültür)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -329,14 +297,10 @@ UID:2027-01-01-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270101T070000Z
 DTEND:20270101T074500Z
-SUMMARY:Davranış Bilimlerine Giriş: 20 سؤال على كل اللي 
- فات
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: 20 سؤال على كل اللي فات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: 20 سؤال على كل الل
- ي فات
+DESCRIPTION:السلوك: 20 سؤال على كل اللي فات
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -345,14 +309,12 @@ UID:2027-01-01-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270101T111300Z
 DTEND:20270101T115800Z
-SUMMARY:Yer Hizmetleri: توازن الحمولة: yük kontrolü\, loads
- heet
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: توازن الحمولة: yük ko
+ ntrolü\, loadsheet
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: توازن الحمولة: yük kontrolü\, l
- oadsheet
+DESCRIPTION:الخدمات الأرضية: توازن الحمولة: yü
+ k kontrolü\, loadsheet
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -388,14 +350,11 @@ UID:2027-01-02-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270102T060000Z
 DTEND:20270102T064500Z
-SUMMARY:Davranış Bilimlerine Giriş: اختبار كامل بوقت و
- بدون كتاب
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: اختبار كامل بوقت وبدون كتاب
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: اختبار كامل بوقت
-  وبدون كتاب
+DESCRIPTION:السلوك: اختبار كامل بوقت وبدون كت
+ اب
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -404,12 +363,10 @@ UID:2027-01-02-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270102T070000Z
 DTEND:20270102T074500Z
-SUMMARY:Davranış Bilimlerine Giriş: راجع أغلاطك بس
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: راجع أغلاطك بس
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: راجع أغلاطك بس
+DESCRIPTION:السلوك: راجع أغلاطك بس
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -418,12 +375,10 @@ UID:2027-01-02-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270102T133400Z
 DTEND:20270102T141900Z
-SUMMARY:Yer Hizmetleri: 20 سؤال + أغلاطك
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: 20 سؤال + أغلاطك
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: 20 سؤال + أغلاطك
+DESCRIPTION:الخدمات الأرضية: 20 سؤال + أغلاطك
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -459,13 +414,10 @@ UID:2027-01-03-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270103T060000Z
 DTEND:20270103T064500Z
-SUMMARY:Davranış Bilimlerine Giriş: مراجعة كل الملخصات
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: مراجعة كل الملخصات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: مراجعة كل الملخص
- ات
+DESCRIPTION:السلوك: مراجعة كل الملخصات
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -474,14 +426,10 @@ UID:2027-01-03-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270103T070000Z
 DTEND:20270103T074500Z
-SUMMARY:Davranış Bilimlerine Giriş: اختبار كامل ثاني ب
- وقت
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: اختبار كامل ثاني بوقت
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: اختبار كامل ثاني
-  بوقت
+DESCRIPTION:السلوك: اختبار كامل ثاني بوقت
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -490,13 +438,10 @@ UID:2027-01-03-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270103T133500Z
 DTEND:20270103T142000Z
-SUMMARY:Davranış Bilimlerine Giriş: أغلاطك + المصطلحات
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: أغلاطك + المصطلحات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: أغلاطك + المصطلح
- ات
+DESCRIPTION:السلوك: أغلاطك + المصطلحات
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -505,14 +450,10 @@ UID:2027-01-03-s6@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270103T152200Z
 DTEND:20270103T160700Z
-SUMMARY:Davranış Bilimlerine Giriş: بطاقات خفيفة ثم نو
- م بدري
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: بطاقات خفيفة ثم نوم بدري
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: بطاقات خفيفة ثم 
- نوم بدري
+DESCRIPTION:السلوك: بطاقات خفيفة ثم نوم بدري
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -535,14 +476,10 @@ UID:2027-01-04-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270104T070000Z
 DTEND:20270104T074500Z
-SUMMARY:Davranış Bilimlerine Giriş: 20 سؤال خفيفة، وبعد
- ها ارتح
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:السلوك: 20 سؤال خفيفة، وبعدها ارتح
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Davranış Bilimlerine Giriş: 20 سؤال خفيفة، وب
- عدها ارتح
+DESCRIPTION:السلوك: 20 سؤال خفيفة، وبعدها ارتح
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -598,12 +535,11 @@ UID:2027-01-05-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270105T060000Z
 DTEND:20270105T064500Z
-SUMMARY:Yer Hizmetleri: مراجعة كل الملخصات
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: مراجعة كل الملخصات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: مراجعة كل الملخصات
+DESCRIPTION:الخدمات الأرضية: مراجعة كل الملخص
+ ات
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -612,14 +548,12 @@ UID:2027-01-05-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270105T070000Z
 DTEND:20270105T074500Z
-SUMMARY:Yer Hizmetleri: اختبار كامل بوقت وبدون كتا
- ب
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: اختبار كامل بوقت و
+ بدون كتاب
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: اختبار كامل بوقت وبدون ك
- تاب
+DESCRIPTION:الخدمات الأرضية: اختبار كامل بوقت
+  وبدون كتاب
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -628,12 +562,10 @@ UID:2027-01-05-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270105T111500Z
 DTEND:20270105T120000Z
-SUMMARY:Yer Hizmetleri: راجع أغلاطك بس
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: راجع أغلاطك بس
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: راجع أغلاطك بس
+DESCRIPTION:الخدمات الأرضية: راجع أغلاطك بس
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -642,12 +574,12 @@ UID:2027-01-05-s6@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270105T152400Z
 DTEND:20270105T160900Z
-SUMMARY:Yer Hizmetleri: بطاقات خفيفة ثم نوم بدري
-DESCRIPTION:45 د + 15 راحة. قدّم مواضيع ملزمتك لو 
- اختلفت
+SUMMARY:الخدمات الأرضية: بطاقات خفيفة ثم نو
+ م بدري
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Yer Hizmetleri: بطاقات خفيفة ثم نوم بدري
+DESCRIPTION:الخدمات الأرضية: بطاقات خفيفة ثم 
+ نوم بدري
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT

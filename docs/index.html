@@ -17,7 +17,7 @@
 </head>
 <body>
 <header id="hero"><div class="wrap">
-  <div class="between"><h1 id="h1">جدول طلب العلم</h1><span class="chip" id="phase"></span></div>
+  <div class="between"><button id="back" type="button" hidden>رجوع</button><h1 id="h1">جدول طلب العلم</h1><span class="chip" id="phase"></span></div>
   <div class="dates" id="dates"></div>
   <svg id="arc" viewBox="0 -8 360 120" role="img" aria-label="مسار الشمس وأوقات الصلاة اليوم"></svg>
   <div class="next"><span>الصلاة القادمة<b id="np"></b></span><strong id="cd"></strong></div>
@@ -27,20 +27,32 @@
 <main class="wrap">
   <div class="card" id="ios" hidden><h2>أضفه للشاشة الرئيسية</h2><p>في سفاري اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». افتحه بعدها من الأيقونة.</p><p class="mute">أضفه قبل ما تدخل بياناتك: بيانات الأيقونة منفصلة عن بيانات سفاري.</p></div>
   <div class="card" id="askn" hidden><h2>فعّل التنبيهات</h2><p class="mute">يذكّرك بالصلوات والاختبارات وجلسات المذاكرة، حتى والتطبيق مقفل.</p><button class="pri" id="asknb" type="button">تفعيل</button></div>
-<div class="card" id="must"></div>
-<section class="view on" id="v-faith">
-  <div class="seg"><button type="button" data-s="prog" class=on>برنامج اليوم</button><button type="button" data-s="less">الدروس</button><button type="button" data-s="times">الصلوات</button><button type="button" data-s="hab">التزامي</button></div>
-<div class="pane on" id="p-prog">
-<div class="slot"></div>
+<section class="view on" id="v-day">
+  <div class="card" id="rent"></div>
+  <div class="card" id="dayc">
+    <div class="daynav">
+      <button id="prev" type="button" aria-label="اليوم السابق"><svg><use href="#i-r"/></svg></button>
+      <div><b id="dname"></b><div class="mute" id="dsub"></div></div>
+      <button id="next" type="button" aria-label="اليوم التالي"><svg><use href="#i-l"/></svg></button>
+    </div>
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="between"><span class="mute" id="ptxt"></span><button id="gotoday" type="button">ارجع لليوم</button></div>
+  </div>
+  <div id="l-d"></div>
+  <div class="row gap"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button><label class="sw"><input type="checkbox" id="hd">إخفاء المنجز</label></div>
+  <details class="card jr"><summary><h2>يومياتي</h2></summary><p class="mute" id="jd"></p>
+    <label>وش سويت اليوم؟<textarea id="did" rows="4" placeholder="راجعت… قرأت… سجلت…"></textarea></label>
+    <button id="fill" type="button">عبّيها من المهام اللي علّمت عليها</button>
+    <label>وش ضيّع وقتي؟<textarea id="lost" rows="2"></textarea></label>
+    <div class="two"><label>الصح اليوم<textarea id="ok" rows="3"></textarea></label><label>الغلط، وكيف أصلحه بكرة<textarea id="no" rows="3"></textarea></label></div>
+    <label>اكتب براحتك<textarea id="wr" rows="4" placeholder="وش صار؟ وش حسّيت؟"></textarea></label>
+    <p class="mute">ينحفظ لحاله وأنت تكتب، ويبقى في جهازك فقط.</p><button id="mp" type="button">الصق من Claude</button></details>
+</section>
+
+<section class="view" id="v-faith">
+  <div class="seg"><button type="button" data-s="times" class=on>الصلوات</button><button type="button" data-s="hab">التزامي</button></div>
+<div class="pane on" id="p-times">
   <div class="card"><div class="pt" id="pt"></div><p class="mute" id="ptnote"></p></div>
-  <div id="l-f"></div>
-  <div class="row"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button></div>
-</div>
-<div class="pane" id="p-less">
-  <div class="card"><h2>دروس اليوم</h2><p class="nxt" id="nx-f"></p><div id="l-s"></div></div>
-  <div class="card"><h2>كيف أثبّت المقطع؟</h2><ol class="how"><li><b>مقطع واحد في الليلة.</b> لو قصير (أقل من 15 دقيقة) خذ اثنين، ولا تزيد.</li><li>الدفتر في يدك: وقّفه كل 10 دقايق، واكتب الفايدة بكلامك، مو كلام الشيخ حرفياً.</li><li>قفّل كل شيء، ولخّصه في 5 أسطر من ذاكرتك.</li><li>اشرحه بصوت عالي كأنك تدرّس أحد.</li><li>خلّ Claude يسألك 10 أسئلة، <b>بعد</b> ما تكتب مو قبل.</li><li>جبت 80% أو أكثر؟ ثبت. أقل؟ تعيده بكرة، وما تفتح مقطع جديد.</li></ol><p class="les">«سهل وبسيط» هي الحيلة اللي تخليك تعدّي بدون تثبيت. لو سهل فعلاً، بتجيب 80% بسرعة. أثبتها.</p></div>
-</div>
-<div class="pane" id="p-times">
   <div class="card"><div class="between"><h2 id="tt"></h2><div class="row"><button id="tp" type="button">السابق</button><button id="tn" type="button">30 يوم بعدها</button></div></div>
     <table id="tb30"></table><p class="mute gap" id="tnote"></p></div>
 </div>
@@ -50,19 +62,16 @@
 </section>
 
 <section class="view" id="v-uni">
-  <div class="seg"><button type="button" data-s="study" class=on>المذاكرة</button><button type="button" data-s="exams">الاختبارات</button><button type="button" data-s="courses">المواد</button><button type="button" data-s="timer">التركيز</button></div>
-<div class="pane on" id="p-study">
-  <div class="card ndg" hidden></div>
-  <div class="card" id="focus"></div>
-<div class="slot"></div>
-  <div class="card"><h2>جدول الجامعة اليوم</h2><p class="nxt" id="nx-u"></p><div id="l-u"></div><div class="row gap"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button></div></div>
+  <div class="seg"><button type="button" data-s="exams" class=on>الاختبارات</button><button type="button" data-s="courses">المواد</button><button type="button" data-s="timer">التركيز</button><button type="button" data-s="study">الطريقة</button></div>
+<div class="pane" id="p-study">
   <div class="card"><h2>اكتب ودوّن</h2><p>لا تقعد تطالع في الكتاب بس. الكتابة باليد تشغّل عقلك، وتطرد النعاس، وتحفظ وقتك، وتحسّن خطك.</p><p class="les">اكتب ← اشرح بصوت عالي ← قفّل الكتاب ← اسأل نفسك ← اختبر نفسك.</p></div>
   <div class="card"><h2>كيف أذاكر الفقرة؟</h2><p>اقرأ فقرة وحدة بس، وقرر نوعها قبل ما تكمل:</p>
     <div class="say"><b>حفظ</b><span class="mute">تعاريف، أرقام، أسماء، ترتيب خطوات. غطّها واكتبها من ذاكرتك 3 مرات.</span></div>
     <div class="say"><b>فهم</b><span class="mute">أسباب، فروق، علاقات. اشرحها بكلامك وجب لها مثال من عندك.</span></div>
     <div class="say"><b>عبور</b><span class="mute">مقدمات وكلام مكرر. اقرأها مرة وحدة وامشِ.</span></div></div>
+  <div class="card"><h2>كيف أثبّت المقطع؟</h2><ol class="how"><li><b>مقطع واحد في الليلة.</b> لو قصير (أقل من 15 دقيقة) خذ اثنين، ولا تزيد.</li><li>الدفتر في يدك: وقّفه كل 10 دقايق، واكتب الفايدة بكلامك، مو كلام الشيخ حرفياً.</li><li>قفّل كل شيء، ولخّصه في 5 أسطر من ذاكرتك.</li><li>اشرحه بصوت عالي كأنك تدرّس أحد.</li><li>خلّ Claude يسألك 10 أسئلة، <b>بعد</b> ما تكتب مو قبل.</li><li>جبت 80% أو أكثر؟ ثبت. أقل؟ تعيده بكرة، وما تفتح مقطع جديد.</li></ol><p class="les">«سهل وبسيط» هي الحيلة اللي تخليك تعدّي بدون تثبيت. لو سهل فعلاً، بتجيب 80% بسرعة. أثبتها.</p></div>
 </div>
-<div class="pane" id="p-exams">
+<div class="pane on" id="p-exams">
   <div class="card"><h2>الاختبارات القريبة</h2><p class="mute">الاختبار ينحذف بعد ما يفوت تاريخه أو تضغط «خلصت». واللي بدون تاريخ يبقى هنا لين تحدده.</p><div id="exNow"></div></div>
   <div class="card"><h2>لاحقاً</h2><div id="exLater"></div></div>
   <div class="card"><h2>إضافة اختبار</h2>
@@ -92,16 +101,6 @@
 </section>
 
 <section class="view" id="v-life">
-<div class="slot"></div>
-  <div class="card ndg" hidden></div>
-  <div class="card"><div class="between"><h2>يومي</h2><label class="sw"><input type="checkbox" id="hd">إخفاء المنجز</label></div><div id="l-l"></div><div class="row gap"><button class="pri addb" type="button">إضافة مهمة</button><button class="unhide" type="button">رجّع المخفي</button></div></div>
-  <div class="card jr"><h2>يومياتي</h2><p class="mute" id="jd"></p>
-    <label>وش سويت اليوم؟<textarea id="did" rows="4" placeholder="راجعت… قرأت… سجلت…"></textarea></label>
-    <button id="fill" type="button">عبّيها من المهام اللي علّمت عليها</button>
-    <label>وش ضيّع وقتي؟<textarea id="lost" rows="2"></textarea></label>
-    <div class="two"><label>الصح اليوم<textarea id="ok" rows="3"></textarea></label><label>الغلط، وكيف أصلحه بكرة<textarea id="no" rows="3"></textarea></label></div>
-    <label>اكتب براحتك<textarea id="wr" rows="4" placeholder="وش صار؟ وش حسّيت؟"></textarea></label>
-    <p class="mute">ينحفظ لحاله وأنت تكتب، ويبقى في جهازك فقط.</p></div>
   <div class="card"><h2>أيام كتبت فيها</h2><div id="jl"></div></div>
   <div class="card"><h2>إنجازك</h2><div class="kpi" id="kp"></div></div>
   <div class="card"><h2>آخر 14 يوم</h2><div id="days"></div></div>
@@ -137,6 +136,7 @@
 </section>
 
 <section class="view" id="v-more">
+  <div class="menu"><button type="button" data-go="uni"><svg><use href="#i-book"/></svg>الاختبارات والمواد</button><button type="button" data-go="faith"><svg><use href="#i-moon"/></svg>أوقات الصلاة</button><button type="button" data-go="hilm"><svg><use href="#i-heart"/></svg>الحِلم</button><button type="button" data-go="life"><svg><use href="#i-day"/></svg>إنجازي ويومياتي</button></div>
   <div class="card" id="ncard"><h2>التنبيهات</h2><p class="mute" id="nst"></p>
     <div class="two"><label>تنبيه الصلاة<select id="n-p"><option value="0">وقت الأذان</option><option value="5">قبلها 5 دقائق</option><option value="10">قبلها 10 دقائق</option><option value="15">قبلها 15 دقيقة</option><option value="-1">مطفي</option></select></label>
     <label class="full">تنبيه المهام<select id="n-t"><option value="key">المهم فقط (مذاكرة، إضافاتك، النوم)</option><option value="all">كل المهام</option><option value="off">مطفي</option></select></label>
@@ -161,27 +161,16 @@
     <textarea id="io" rows="3" aria-label="نص النسخة الاحتياطية" placeholder="الصق النسخة هنا"></textarea>
     <div class="row gap"><button id="imp" type="button">استيراد النص</button><button class="danger" id="rst" type="button">إرجاع الافتراضي</button></div></div>
 </section>
-  <div class="card" id="dayc">
-    <div class="daynav">
-      <button id="prev" type="button" aria-label="اليوم السابق"><svg><use href="#i-r"/></svg></button>
-      <div><b id="dname"></b><div class="mute" id="dsub"></div></div>
-      <button id="next" type="button" aria-label="اليوم التالي"><svg><use href="#i-l"/></svg></button>
-    </div>
-    <div class="bar"><i id="pbar"></i></div>
-    <div class="between"><span class="mute" id="ptxt"></span><button id="gotoday" type="button">ارجع لليوم</button></div>
-  </div>
 </main>
 
 <nav id="nav">
-  <button data-v="faith" class="on" type="button"><svg><use href="#i-moon"/></svg>الإيمان</button>
-  <button data-v="uni" type="button"><svg><use href="#i-book"/></svg>الجامعة</button>
-  <button data-v="life" type="button"><svg><use href="#i-day"/></svg>يومي</button>
-  <button data-v="hilm" type="button"><svg><use href="#i-heart"/></svg>الحِلم</button>
+  <button data-v="day" class="on" type="button"><svg><use href="#i-day"/></svg>اليوم</button>
   <button data-v="more" type="button"><svg><use href="#i-set"/></svg>المزيد</button>
 </nav>
 
 <dialog id="pst"><form method="dialog"><h2>الصق من Claude</h2><p class="mute">انسخ النص من المحادثة والصقه هنا، وكل شيء يروح مكانه.</p><textarea id="pst-t" rows="7" aria-label="النص"></textarea><div class="row gap"><button class="pri" value="ok">أضفها</button><button value="">إلغاء</button></div></form></dialog>
 <dialog id="ses"><div class="between"><h2 id="e-h"></h2><button class="del" id="e-x" type="button" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button></div>
+  <div id="e-now"></div>
   <div class="etime"><strong id="e-c"></strong><button class="pri" id="e-go" type="button"></button></div>
   <label id="e-vl">عنوان المقطع<input id="e-v"></label>
   <div id="e-st"></div>
@@ -194,12 +183,14 @@
 <dialog id="sheet"><form id="sf" method="dialog">
   <h2 id="sh"></h2>
   <div id="s-own"><label>المهمة<input id="s-x"></label><label>الوقت<input id="s-t" type="time"></label><label>ملاحظة<input id="s-n"></label>
+    <div class="two"><label>كم تاخذ؟<select id="s-l"><option value="10">10 دقايق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option></select></label><label>الجهد<select id="s-g"><option value="1">خفيفة</option><option value="2">متوسطة</option><option value="3">ثقيلة</option></select></label></div>
     <label>القسم<select id="s-k"><option value="f">الإيمان</option><option value="u">الجامعة</option><option value="l">يومي</option></select></label>
     <label>التكرار<select id="s-r"><option value="once">هذا اليوم فقط</option><option value="week">كل أسبوع</option></select></label>
     <div id="s-days" class="wd"></div></div>
   <div id="s-sys"><p class="mute" id="s-d"></p><label>القسم<select id="s-sc"><option value="f">الإيمان</option><option value="u">الجامعة</option><option value="l">يومي</option></select></label><label>قدّم أو أخّر الوقت (دقائق)<input id="s-m" type="number" inputmode="numeric" min="-240" max="240"></label></div>
+  <div id="s-w" aria-live="polite"></div>
   <p class="err" id="s-e" role="alert"></p>
-  <div class="row gap"><button class="pri" type="submit">حفظ</button><button id="s-c" type="button">إلغاء</button><button class="danger" id="s-del" type="button"></button></div>
+  <div class="row gap"><button class="pri" id="s-ok" type="submit">حفظ</button><button id="s-c" type="button">إلغاء</button><button class="danger" id="s-del" type="button"></button></div>
 </form></dialog>
 <div id="toast" role="status"><span id="tx"></span><button id="undo" type="button">تراجع</button></div>
 <svg hidden style="display:none"><defs>

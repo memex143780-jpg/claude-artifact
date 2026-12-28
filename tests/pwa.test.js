@@ -14,5 +14,5 @@ const srv = http.createServer((q,r) => { const u = q.url.split('?')[0]; if (!u.s
   await p.click('#upb'); await p.waitForFunction(() => /آخر نسخة/.test(document.getElementById('upv').textContent)); bump = true; await Promise.all([p.waitForEvent('load'),p.click('#upb')]); await p.waitForFunction(() => /newver/.test(document.getElementById('upv').textContent)); A.ok(await p.isChecked('[data-c=fj]'));
   srv.closeAllConnections(); await new Promise(r => srv.close(r)); await c.setOffline(true);
   await p.goto(url+'?x=1'); A.ok(await p.isChecked('[data-c=fj]')); A.equal(await p.evaluate(() => document.fonts.load('16px Tajawal','س').then(f => f.length)),1);
-  await p.click('[data-v=more]'); await p.click('#rst'); await p.setInputFiles('#ff',{name:'b.json',mimeType:'application/json',buffer:Buffer.from(bk)}); await p.click('[data-v=faith]'); await p.waitForFunction(() => document.querySelector('[data-c=fj]').checked);
+  await p.click('[data-v=more]'); await p.click('#rst'); await p.setInputFiles('#ff',{name:'b.json',mimeType:'application/json',buffer:Buffer.from(bk)}); await p.click('[data-v=day]'); await p.waitForFunction(() => document.querySelector('[data-c=fj]').checked);
   A.deepEqual(errs,[]); A.deepEqual(bad,[]); console.log('PWA OK (offline)'); await b.close(); })().catch(e => { console.error(e); process.exit(1); });
