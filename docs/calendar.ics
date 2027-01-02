@@ -359,11 +359,12 @@ UID:2027-01-02-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270102T060000Z
 DTEND:20270102T064500Z
-SUMMARY:السلوك: اختبار كامل بوقت وبدون كتاب
+SUMMARY:السلوك: الأسبوع 5: التعلم (Öğrenme) لين 5
+ .4 فقط — فهم
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:السلوك: اختبار كامل بوقت وبدون كت
- اب
+DESCRIPTION:السلوك: الأسبوع 5: التعلم (Öğrenme) لي
+ ن 5.4 فقط — فهم
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -372,10 +373,24 @@ UID:2027-01-02-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270102T070000Z
 DTEND:20270102T074500Z
-SUMMARY:السلوك: راجع أغلاطك بس
+SUMMARY:السلوك: الأسبوع 5: دفتر + 10 أسئلة
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:السلوك: راجع أغلاطك بس
+DESCRIPTION:السلوك: الأسبوع 5: دفتر + 10 أسئلة
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-s3@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270102T080000Z
+DTEND:20270102T084500Z
+SUMMARY:السلوك: الأسبوع 6: الدافعية والعواطف
+  والاتجاهات — فهم
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:السلوك: الأسبوع 6: الدافعية والعوا
+ طف والاتجاهات — فهم
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -384,10 +399,12 @@ UID:2027-01-02-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270102T133400Z
 DTEND:20270102T141900Z
-SUMMARY:الخدمات الأرضية: 20 سؤال + أغلاطك
+SUMMARY:السلوك: الأسبوع 6: دفتر + أسئلة Uygulama آ
+ خر السلايدات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:الخدمات الأرضية: 20 سؤال + أغلاطك
+DESCRIPTION:السلوك: الأسبوع 6: دفتر + أسئلة Uygulam
+ a آخر السلايدات
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -402,6 +419,20 @@ DESCRIPTION:28 دقيقة، وبعدها لخّصه كامل في 5 أس
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:إكمال صحبة القرآن: النص الثاني
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-s6@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270102T172000Z
+DTEND:20270102T180500Z
+SUMMARY:السلوك: بطاقات: أسماء الانحيازات + ا
+ لحواس
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:السلوك: بطاقات: أسماء الانحيازات +
+  الحواس
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -423,10 +454,12 @@ UID:2027-01-03-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270103T060000Z
 DTEND:20270103T064500Z
-SUMMARY:السلوك: مراجعة كل الملخصات
+SUMMARY:السلوك: اختبار تجريبي كامل بأسلوب ا
+ لدكتور (تعريفات قصيرة)
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:السلوك: مراجعة كل الملخصات
+DESCRIPTION:السلوك: اختبار تجريبي كامل بأسلوب
+  الدكتور (تعريفات قصيرة)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -435,10 +468,22 @@ UID:2027-01-03-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270103T070000Z
 DTEND:20270103T074500Z
-SUMMARY:السلوك: اختبار كامل ثاني بوقت
+SUMMARY:السلوك: راجع أغلاطك + الانحيازات
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:السلوك: اختبار كامل ثاني بوقت
+DESCRIPTION:السلوك: راجع أغلاطك + الانحيازات
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-s3@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270103T080000Z
+DTEND:20270103T084500Z
+SUMMARY:السلوك: مراجعة سريعة للأسابيع 1–3
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:السلوك: مراجعة سريعة للأسابيع 1–3
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -447,10 +492,26 @@ UID:2027-01-03-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270103T133500Z
 DTEND:20270103T142000Z
-SUMMARY:السلوك: أغلاطك + المصطلحات
+SUMMARY:الخدمات الأرضية: الموضوع 1: مهن الخد
+ مات الأرضية (Meslek Grupları) — 40 سلايد
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:السلوك: أغلاطك + المصطلحات
+DESCRIPTION:الخدمات الأرضية: الموضوع 1: مهن ال
+ خدمات الأرضية (Meslek Grupları) — 40 سلايد
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-s5@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270103T142000Z
+DTEND:20270103T150500Z
+SUMMARY:الخدمات الأرضية: الموضوع 1: دفتر + 10 أ
+ سئلة
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الخدمات الأرضية: الموضوع 1: دفتر + 1
+ 0 أسئلة
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -477,6 +538,20 @@ DESCRIPTION:لو عندك جلسة مع صاحبك، خلّها هنا ب
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:مراجعة أخيرة: Davranış Bilimlerine Giriş
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-04-s1@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270104T060000Z
+DTEND:20270104T064500Z
+SUMMARY:السلوك: نقاط الضعف: الانحيازات، الت
+ كيّف الحسي، Hedef و Bağlam
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:السلوك: نقاط الضعف: الانحيازات، ا
+ لتكيّف الحسي، Hedef و Bağlam
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -527,6 +602,22 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-04-s6@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270104T172200Z
+DTEND:20270104T180700Z
+SUMMARY:الخدمات الأرضية: الموضوع 2: المؤسسات
+  والأنظمة (Kuruluşlar ve Mevzuat) — قراءة أولى، و
+ بعدها نوم
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الخدمات الأرضية: الموضوع 2: المؤسس
+ ات والأنظمة (Kuruluşlar ve Mevzuat) — قراءة أولى،
+  وبعدها نوم
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-04-shr@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270104T172200Z
@@ -546,11 +637,12 @@ UID:2027-01-05-s1@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270105T060000Z
 DTEND:20270105T064500Z
-SUMMARY:الخدمات الأرضية: مراجعة كل الملخصات
+SUMMARY:الخدمات الأرضية: الموضوع 2: كمّل الم
+ ؤسسات والأنظمة + دفتر
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:الخدمات الأرضية: مراجعة كل الملخص
- ات
+DESCRIPTION:الخدمات الأرضية: الموضوع 2: كمّل ا
+ لمؤسسات والأنظمة + دفتر
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -559,12 +651,26 @@ UID:2027-01-05-s2@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270105T070000Z
 DTEND:20270105T074500Z
-SUMMARY:الخدمات الأرضية: اختبار كامل بوقت و
- بدون كتاب
+SUMMARY:الخدمات الأرضية: الموضوع 3: الساحة (Ra
+ mp Hizmetleri) — 17 صفحة
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:الخدمات الأرضية: اختبار كامل بوقت
-  وبدون كتاب
+DESCRIPTION:الخدمات الأرضية: الموضوع 3: الساحة
+  (Ramp Hizmetleri) — 17 صفحة
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-05-s3@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T084500Z
+SUMMARY:الخدمات الأرضية: الموضوع 4: خدمات ال
+ ركاب والرقمنة (Dijitalleşme)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الخدمات الأرضية: الموضوع 4: خدمات 
+ الركاب والرقمنة (Dijitalleşme)
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -573,10 +679,26 @@ UID:2027-01-05-s4@talab-ilm
 DTSTAMP:20261228T000000Z
 DTSTART:20270105T111500Z
 DTEND:20270105T120000Z
-SUMMARY:الخدمات الأرضية: راجع أغلاطك بس
+SUMMARY:الخدمات الأرضية: الموضوع 5: التحكم ب
+ الحمولة (Yük Kontrolü) — النص الأول
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:الخدمات الأرضية: راجع أغلاطك بس
+DESCRIPTION:الخدمات الأرضية: الموضوع 5: التحكم
+  بالحمولة (Yük Kontrolü) — النص الأول
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-05-s5@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270105T121500Z
+DTEND:20270105T130000Z
+SUMMARY:الخدمات الأرضية: الموضوع 5: النص الث
+ اني + دفتر
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الخدمات الأرضية: الموضوع 5: النص ا
+ لثاني + دفتر
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -605,6 +727,34 @@ DESCRIPTION:لو عندك جلسة مع صاحبك، خلّها هنا ب
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:مراجعة أخيرة: Yer Hizmetleri
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06-s1@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270106T060000Z
+DTEND:20270106T064500Z
+SUMMARY:الخدمات الأرضية: الموضوع 6: الاتصالا
+ ت وأبجدية الطيران (Haberleşme)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الخدمات الأرضية: الموضوع 6: الاتصا
+ لات وأبجدية الطيران (Haberleşme)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06-s2@talab-ilm
+DTSTAMP:20261228T000000Z
+DTSTART:20270106T070000Z
+DTEND:20270106T074500Z
+SUMMARY:الخدمات الأرضية: مراجعة سريعة للموض
+ وع 5 + 20 سؤال
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الخدمات الأرضية: مراجعة سريعة للم
+ وضوع 5 + 20 سؤال
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
